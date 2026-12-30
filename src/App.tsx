@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Check, Shield, Sparkles, Cpu } from 'lucide-react';
+import { ArrowRight, Check, Shield, Cpu } from 'lucide-react';
 import { Lang, TRANSLATIONS } from './i18n/translations';
 import { SEASONS } from './data/seasons';
 import { AmbientCanvas } from './components/AmbientCanvas';
@@ -127,18 +127,6 @@ export function App() {
         {/* Hero Section */}
         <section style={{ padding: '92px 0 40px', textAlign: 'center' }}>
           <div className="container" style={{ maxWidth: 920 }}>
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              style={{ marginBottom: 24 }}
-            >
-              <span className="pill-badge">
-                <Sparkles size={13} />
-                {t.hero.badge}
-              </span>
-            </motion.div>
-
             <motion.h1
               initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
