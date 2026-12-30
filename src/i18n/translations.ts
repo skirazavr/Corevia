@@ -80,7 +80,7 @@ export interface Translations {
 export const TRANSLATIONS: Record<Lang, Translations> = {
   ru: {
     nav: {
-      preview: 'Интерфейс macOS',
+      preview: 'Интерфейс',
       architecture: 'Возможности',
       security: 'Безопасность',
       pricing: 'Лицензии',
@@ -92,7 +92,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       titleLine2: 'созданная на скорости GPU.',
       subtitle:
         'Corevia Desktop и Corevia Server объединяют сделки, зашифрованные командные чаты, голографического ИИ-ассистента и 11 сезонных WGSL-тем в одном нативном приложении для macOS и Windows.',
-      primaryCta: 'Открыть macOS-демо',
+      primaryCta: 'Посмотреть интерфейс',
       secondaryCta: 'Смотреть архитектуру',
       platforms: 'macOS (Apple Silicon & Intel) · Windows 11 · Zero Electron',
     },
@@ -106,8 +106,8 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       ],
     },
     macosShowcase: {
-      eyebrow: 'ИНТЕРАКТИВНЫЙ РЕФЕРЕНС MACOS',
-      title: 'Точно так Corevia выглядит на macOS',
+      eyebrow: 'ИНТЕРАКТИВНЫЙ ПРЕВЬЮ',
+      title: 'Живой интерфейс Corevia Desktop',
       subtitle:
         'Кликайте по разделам в окне ниже, переключайте тёмную/светлую тему и сезонные шейдеры — всё работает в реальном времени.',
       tabs: {
@@ -117,7 +117,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         notifications: 'Уведомления',
         appearance: 'Оформление',
       },
-      windowTitle: 'Corevia Desktop — macOS',
+      windowTitle: 'Corevia Desktop',
       searchPlaceholder: 'Поиск по CRM или ⌘K...',
       onlineLabel: 'в сети',
     },
@@ -238,7 +238,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
   },
   en: {
     nav: {
-      preview: 'macOS Preview',
+      preview: 'Interface',
       architecture: 'Capabilities',
       security: 'Security',
       pricing: 'Licensing',
@@ -250,7 +250,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       titleLine2: 'crafted at GPU speed.',
       subtitle:
         'Corevia Desktop and Corevia Server unite deals, encrypted team chats, a holographic AI assistant, and 11 seasonal WGSL themes in one native app for macOS and Windows.',
-      primaryCta: 'Explore macOS Demo',
+      primaryCta: 'Explore Interface',
       secondaryCta: 'View Architecture',
       platforms: 'macOS (Apple Silicon & Intel) · Windows 11 · Zero Electron',
     },
@@ -264,10 +264,10 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       ],
     },
     macosShowcase: {
-      eyebrow: 'INTERACTIVE MACOS REFERENCE',
-      title: 'Exactly how Corevia looks on macOS',
+      eyebrow: 'INTERACTIVE PREVIEW',
+      title: 'Live Corevia Desktop workspace',
       subtitle:
-        'Click through tabs inside the macOS window below, switch Dark/Light mode and seasonal shaders — everything responds live.',
+        'Click through tabs inside the window below, switch Dark/Light mode and seasonal shaders — everything responds live.',
       tabs: {
         dashboard: 'Dashboard',
         deals: 'Deals',
@@ -275,7 +275,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         notifications: 'Notifications',
         appearance: 'Appearance',
       },
-      windowTitle: 'Corevia Desktop — macOS',
+      windowTitle: 'Corevia Desktop',
       searchPlaceholder: 'Search CRM or press ⌘K...',
       onlineLabel: 'online',
     },
@@ -396,7 +396,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
   },
   be: {
     nav: {
-      preview: 'Інтэрфейс macOS',
+      preview: 'Інтэрфейс',
       architecture: 'Магчымасці',
       security: 'Бяспека',
       pricing: 'Ліцэнзіі',
@@ -408,7 +408,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       titleLine2: 'створаная на хуткасці GPU.',
       subtitle:
         'Corevia Desktop і Corevia Server аб’ядноўваюць здзелкі, зашыфраваныя камандныя чаты, галаграфічнага ІІ-асістэнта і 11 сезонных WGSL-тэм у адным натыўным дадатку для macOS і Windows.',
-      primaryCta: 'Адкрыць macOS-дэма',
+      primaryCta: 'Паглядзець інтэрфейс',
       secondaryCta: 'Глядзець архітэктуру',
       platforms: 'macOS (Apple Silicon & Intel) · Windows 11 · Zero Electron',
     },
@@ -422,8 +422,8 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       ],
     },
     macosShowcase: {
-      eyebrow: 'ІНТЭРАКТЫЎНЫ РЭФЕРЭНС MACOS',
-      title: 'Дакладна так Corevia выглядае на macOS',
+      eyebrow: 'ІНТЭРАКТЫЎНЫ ПРЭВ’Ю',
+      title: 'Жывы інтэрфейс Corevia Desktop',
       subtitle:
         'Клікайце па раздзелах у акне ніжэй, пераключайце цёмную/светлую тэму і сезонныя шэйдары — усё працуе ў рэальным часе.',
       tabs: {
@@ -433,7 +433,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         notifications: 'Апавяшчэнні',
         appearance: 'Афармленне',
       },
-      windowTitle: 'Corevia Desktop — macOS',
+      windowTitle: 'Corevia Desktop',
       searchPlaceholder: 'Пошук па CRM або ⌘K...',
       onlineLabel: 'у сетцы',
     },

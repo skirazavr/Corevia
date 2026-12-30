@@ -103,10 +103,10 @@ export function CliTerminalShowcase({ lang }: CliTerminalShowcaseProps) {
 
   const subtitle =
     lang === 'ru'
-      ? 'Мгновенная сборка нативных бинарников для macOS, диагностика Corevia Server и проверка аппаратного Passkey прямо из терминала.'
+      ? 'Мгновенная сборка нативных бинарников, диагностика Corevia Server и проверка аппаратного Passkey прямо из терминала.'
       : lang === 'be'
-        ? 'Імгненная зборка натыўных бінарнікаў для macOS, дыягностыка Corevia Server і праверка апаратнага Passkey прама з тэрмінала.'
-        : 'Instant native macOS bundling, Corevia Server diagnostics, and hardware Passkey verification straight from the terminal.';
+        ? 'Імгненная зборка натыўных бінарнікаў, дыягностыка Corevia Server і праверка апаратнага Passkey прама з тэрмінала.'
+        : 'Instant native bundling, Corevia Server diagnostics, and hardware Passkey verification straight from the terminal.';
 
   return (
     <section style={{ padding: '20px 0 110px', position: 'relative' }}>
