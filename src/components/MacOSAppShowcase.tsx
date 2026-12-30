@@ -16,7 +16,9 @@ import {
   Moon,
   CheckCheck,
   FileSpreadsheet,
-  ShieldCheck,
+  ArrowLeft,
+  ArrowRight,
+  Package,
 } from 'lucide-react';
 import { Lang, Translations } from '../i18n/translations';
 import { SEASONS, SeasonId } from '../data/seasons';
@@ -42,6 +44,8 @@ export function MacOSAppShowcase({
 }: MacOSAppShowcaseProps) {
   const [activeTab, setActiveTab] = useState<TabId>('appearance');
   const [seasonMode, setSeasonMode] = useState<'auto' | 'manual' | 'off'>('manual');
+  const [headingStyle, setHeadingStyle] = useState<number>(3);
+  const [chatFilter, setChatFilter] = useState<number>(0);
   const [notifFilter, setNotifFilter] = useState<number>(0);
   const [hoveredNotif, setHoveredNotif] = useState<number | null>(null);
 
@@ -59,6 +63,11 @@ export function MacOSAppShowcase({
       : lang === 'be'
         ? ['Аўта', 'Уручную', 'Выкл']
         : ['Auto', 'Manual', 'Off'];
+
+  const headingStyles =
+    lang === 'ru'
+      ? ['Сезонный', 'Верхний свет', 'Мягкая тень', 'Тиснение', 'Чистый', 'Металлик', 'Свечение']
+      : ['Seasonal', 'Top Light', 'Soft Shadow', 'Emboss', 'Clean', 'Metallic', 'Glow'];
 
   return (
     <section id="preview" style={{ padding: '40px 0 110px', position: 'relative' }}>
@@ -84,7 +93,7 @@ export function MacOSAppShowcase({
           </p>
         </div>
 
-        {/* macOS Window Frame */}
+        {/* Window Frame */}
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -92,14 +101,14 @@ export function MacOSAppShowcase({
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="glass-panel"
           style={{
-            borderRadius: 22,
+            borderRadius: 20,
             overflow: 'hidden',
             boxShadow: 'var(--shadow-window)',
             border: '1px solid var(--border-medium)',
             background: 'var(--bg-surface)',
           }}
         >
-          {/* macOS Titlebar */}
+          {/* Titlebar */}
           <div
             style={{
               height: 44,
@@ -112,14 +121,12 @@ export function MacOSAppShowcase({
               gap: 12,
             }}
           >
-            {/* Traffic Lights */}
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 96 }}>
               <span style={{ width: 12, height: 12, borderRadius: '50%', background: '#ff5f57' }} />
               <span style={{ width: 12, height: 12, borderRadius: '50%', background: '#febc2e' }} />
               <span style={{ width: 12, height: 12, borderRadius: '50%', background: '#28c840' }} />
             </div>
 
-            {/* Global Search Bar (⌘K) */}
             <div
               style={{
                 flex: '0 1 360px',
@@ -127,7 +134,7 @@ export function MacOSAppShowcase({
                 alignItems: 'center',
                 gap: 8,
                 padding: '5px 12px',
-                borderRadius: 10,
+                borderRadius: 9,
                 background: 'var(--bg-elevated)',
                 border: '1px solid var(--border-subtle)',
                 color: 'var(--text-muted)',
@@ -153,7 +160,6 @@ export function MacOSAppShowcase({
               </kbd>
             </div>
 
-            {/* Right Status */}
             <div
               style={{
                 display: 'flex',
@@ -170,7 +176,7 @@ export function MacOSAppShowcase({
             </div>
           </div>
 
-          {/* App Body: Sidebar + Content */}
+          {/* App Body */}
           <div className="macos-body-grid">
             {/* Sidebar */}
             <aside
@@ -198,8 +204,8 @@ export function MacOSAppShowcase({
                         display: 'flex',
                         alignItems: 'center',
                         gap: 10,
-                        padding: '10px 12px',
-                        borderRadius: 12,
+                        padding: '9px 11px',
+                        borderRadius: 10,
                         border: 'none',
                         background: 'transparent',
                         color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
@@ -207,7 +213,6 @@ export function MacOSAppShowcase({
                         fontWeight: active ? 600 : 400,
                         cursor: 'pointer',
                         textAlign: 'left',
-                        transition: 'color 200ms ease',
                       }}
                     >
                       {active && (
@@ -217,9 +222,9 @@ export function MacOSAppShowcase({
                           style={{
                             position: 'absolute',
                             inset: 0,
-                            borderRadius: 12,
+                            borderRadius: 10,
                             background: 'var(--accent-soft)',
-                            border: '1px solid color-mix(in srgb, var(--accent) 30%, transparent)',
+                            border: '1px solid color-mix(in srgb, var(--accent) 42%, transparent)',
                             zIndex: 0,
                           }}
                         />
@@ -240,10 +245,11 @@ export function MacOSAppShowcase({
                             zIndex: 1,
                             fontSize: 10,
                             fontWeight: 700,
-                            padding: '2px 7px',
-                            borderRadius: 999,
+                            padding: '2px 6px',
+                            borderRadius: 7,
                             background: active ? 'var(--accent)' : 'var(--bg-elevated)',
                             color: active ? 'var(--text-on-accent)' : 'var(--text-secondary)',
+                            border: active ? 'none' : '1px solid var(--border-subtle)',
                           }}
                         >
                           {tab.badge}
@@ -254,11 +260,11 @@ export function MacOSAppShowcase({
                 })}
               </div>
 
-              {/* Bottom TeamSignalGlyph (exact match to Corevia Desktop) */}
+              {/* Bottom TeamSignalGlyph */}
               <div
                 style={{
-                  padding: '10px 12px',
-                  borderRadius: 14,
+                  padding: '9px 11px',
+                  borderRadius: 11,
                   background: 'var(--bg-elevated)',
                   border: '1px solid var(--border-subtle)',
                   display: 'flex',
@@ -266,22 +272,22 @@ export function MacOSAppShowcase({
                   gap: 10,
                 }}
               >
-                <div style={{ position: 'relative', width: 24, height: 24, display: 'grid', placeItems: 'center' }}>
+                <div style={{ position: 'relative', width: 22, height: 22, display: 'grid', placeItems: 'center' }}>
                   <motion.span
-                    animate={{ scale: [1, 1.8, 1], opacity: [0.55, 0, 0.55] }}
+                    animate={{ scale: [1, 1.85, 1], opacity: [0.55, 0, 0.55] }}
                     transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
                     style={{
                       position: 'absolute',
-                      width: 14,
-                      height: 14,
+                      width: 13,
+                      height: 13,
                       borderRadius: '50%',
                       border: '1.5px solid var(--success)',
                     }}
                   />
                   <span
                     style={{
-                      width: 8,
-                      height: 8,
+                      width: 7,
+                      height: 7,
                       borderRadius: '50%',
                       background: 'var(--success)',
                       boxShadow: '0 0 10px var(--success)',
@@ -296,109 +302,93 @@ export function MacOSAppShowcase({
             </aside>
 
             {/* Main Viewport */}
-            <div style={{ padding: '22px 24px', minHeight: 500, position: 'relative', overflow: 'hidden' }}>
+            <div style={{ padding: '20px 22px', minHeight: 520, position: 'relative', overflow: 'hidden' }}>
               <AnimatePresence mode="wait">
                 {activeTab === 'appearance' && (
                   <motion.div
                     key="appearance"
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                    style={{ display: 'flex', flexDirection: 'column', gap: 18 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.24 }}
+                    style={{ display: 'flex', flexDirection: 'column', gap: 14 }}
                   >
-                    {/* Theme Mode Card */}
+                    {/* Theme Mode Card (Exact 3 cards: Dark / Light / Auto) */}
                     <div
                       style={{
-                        padding: 18,
-                        borderRadius: 16,
+                        padding: 16,
+                        borderRadius: 14,
                         background: 'var(--bg-elevated)',
                         border: '1px solid var(--border-subtle)',
                       }}
                     >
-                      <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 14 }}>
+                      <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 12 }}>
                         {lang === 'ru' ? 'Тема оформления' : lang === 'be' ? 'Тэма афармлення' : 'Theme Mode'}
                       </div>
-                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 12 }}>
-                        {(['dark', 'light'] as const).map((mode) => {
-                          const selected = theme === mode;
+                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
+                        {(['dark', 'light', 'auto'] as const).map((mode) => {
+                          const selected = (mode === 'dark' && theme === 'dark') || (mode === 'light' && theme === 'light');
                           return (
                             <button
                               key={mode}
                               type="button"
-                              onClick={() => onThemeSet(mode)}
+                              onClick={() => onThemeSet(mode === 'light' ? 'light' : 'dark')}
                               style={{
                                 position: 'relative',
-                                padding: 14,
-                                borderRadius: 14,
+                                padding: 11,
+                                borderRadius: 11,
                                 border: selected
                                   ? '1.5px solid var(--accent)'
                                   : '1px solid var(--border-subtle)',
-                                background: mode === 'dark' ? '#161412' : '#f7f4f0',
-                                color: mode === 'dark' ? '#f2eee9' : '#1a1715',
+                                background:
+                                  mode === 'dark'
+                                    ? '#151416'
+                                    : mode === 'light'
+                                      ? '#f5f2ed'
+                                      : 'linear-gradient(115deg, #151416 50%, #f5f2ed 50%)',
+                                color: mode === 'light' ? '#1a1715' : '#f2eee9',
                                 cursor: 'pointer',
-                                textAlign: 'left',
-                                transition: 'border-color 220ms ease, transform 220ms ease',
+                                textAlign: 'center',
                               }}
                             >
                               {selected && (
                                 <span
                                   style={{
                                     position: 'absolute',
-                                    top: 10,
-                                    right: 10,
-                                    width: 18,
-                                    height: 18,
-                                    borderRadius: 6,
+                                    top: 6,
+                                    right: 6,
+                                    width: 16,
+                                    height: 16,
+                                    borderRadius: 5,
                                     background: 'var(--accent)',
                                     color: 'var(--text-on-accent)',
                                     display: 'grid',
                                     placeItems: 'center',
                                   }}
                                 >
-                                  <Check size={12} strokeWidth={3} />
+                                  <Check size={10} strokeWidth={3} />
                                 </span>
                               )}
-                              <div style={{ display: 'flex', gap: 8, marginBottom: 10 }}>
-                                <span
-                                  style={{
-                                    width: 28,
-                                    height: 28,
-                                    borderRadius: 8,
-                                    background: mode === 'dark' ? '#25211e' : '#e9e2da',
-                                  }}
-                                />
-                                <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 5, justifyContent: 'center' }}>
-                                  <span
-                                    style={{
-                                      height: 6,
-                                      width: '60%',
-                                      borderRadius: 4,
-                                      background: mode === 'dark' ? '#3a342f' : '#d5ccc3',
-                                    }}
-                                  />
-                                  <span
-                                    style={{
-                                      height: 5,
-                                      width: '40%',
-                                      borderRadius: 4,
-                                      background: 'var(--accent)',
-                                    }}
-                                  />
-                                </div>
-                              </div>
-                              <div style={{ fontSize: 12, fontWeight: 600 }}>
+                              <div
+                                style={{
+                                  height: 36,
+                                  borderRadius: 7,
+                                  border: '1px solid rgba(128,128,128,0.2)',
+                                  marginBottom: 8,
+                                }}
+                              />
+                              <div
+                                style={{
+                                  fontSize: 11.5,
+                                  fontWeight: 600,
+                                  color: mode === 'auto' ? 'var(--text-primary)' : undefined,
+                                }}
+                              >
                                 {mode === 'dark'
-                                  ? lang === 'ru'
-                                    ? 'Тёмная'
-                                    : lang === 'be'
-                                      ? 'Цёмная'
-                                      : 'Dark'
-                                  : lang === 'ru'
-                                    ? 'Светлая'
-                                    : lang === 'be'
-                                      ? 'Светлая'
-                                      : 'Light'}
+                                  ? lang === 'ru' ? 'Тёмная' : 'Dark'
+                                  : mode === 'light'
+                                    ? lang === 'ru' ? 'Светлая' : 'Light'
+                                    : lang === 'ru' ? 'Авто' : 'Auto'}
                               </div>
                             </button>
                           );
@@ -409,8 +399,8 @@ export function MacOSAppShowcase({
                     {/* Seasonal Themes Card */}
                     <div
                       style={{
-                        padding: 18,
-                        borderRadius: 16,
+                        padding: 16,
+                        borderRadius: 14,
                         background: 'var(--bg-elevated)',
                         border: '1px solid var(--border-subtle)',
                       }}
@@ -420,25 +410,19 @@ export function MacOSAppShowcase({
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'space-between',
-                          marginBottom: 14,
-                          gap: 12,
-                          flexWrap: 'wrap',
+                          marginBottom: 12,
+                          gap: 10,
                         }}
                       >
                         <div style={{ fontSize: 14, fontWeight: 600 }}>
-                          {lang === 'ru'
-                            ? 'Сезонная тема'
-                            : lang === 'be'
-                              ? 'Сезонная тэма'
-                              : 'Seasonal Theme'}
+                          {lang === 'ru' ? 'Сезонная тема' : 'Seasonal Theme'}
                         </div>
 
-                        {/* SlidingSegmentTray */}
                         <div
                           style={{
                             display: 'inline-flex',
                             padding: 3,
-                            borderRadius: 11,
+                            borderRadius: 9,
                             background: 'var(--bg-surface)',
                             border: '1px solid var(--border-subtle)',
                           }}
@@ -461,8 +445,8 @@ export function MacOSAppShowcase({
                                   color: active ? 'var(--text-on-accent)' : 'var(--text-secondary)',
                                   fontSize: 11,
                                   fontWeight: 600,
-                                  padding: '5px 11px',
-                                  borderRadius: 8,
+                                  padding: '4px 10px',
+                                  borderRadius: 7,
                                   cursor: 'pointer',
                                 }}
                               >
@@ -473,7 +457,7 @@ export function MacOSAppShowcase({
                                     style={{
                                       position: 'absolute',
                                       inset: 0,
-                                      borderRadius: 8,
+                                      borderRadius: 7,
                                       background: 'var(--accent)',
                                       zIndex: -1,
                                     }}
@@ -486,9 +470,8 @@ export function MacOSAppShowcase({
                         </div>
                       </div>
 
-                      {/* 12 Season Swatches */}
                       <div className="season-grid">
-                        {SEASONS.map((s) => {
+                        {SEASONS.slice(1).map((s) => {
                           const selected = seasonId === s.id;
                           const grad = theme === 'dark' ? s.gradientDark : s.gradientLight;
                           const accent = theme === 'dark' ? s.accentDark : s.accentLight;
@@ -502,41 +485,39 @@ export function MacOSAppShowcase({
                               }}
                               style={{
                                 position: 'relative',
-                                padding: '12px 14px',
-                                borderRadius: 12,
+                                padding: '10px 12px',
+                                borderRadius: 10,
                                 border: selected
                                   ? `1.5px solid ${accent}`
                                   : '1px solid var(--border-subtle)',
-                                background: `linear-gradient(125deg, ${grad[0]}, ${grad[1]})`,
+                                background: `linear-gradient(110deg, ${grad[0]}, ${grad[1]})`,
                                 color: theme === 'dark' ? '#f5f2ee' : '#1b1816',
-                                fontSize: 12,
+                                fontSize: 11.5,
                                 fontWeight: selected ? 600 : 500,
                                 textAlign: 'left',
                                 cursor: 'pointer',
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'space-between',
-                                transition: 'transform 180ms ease, border-color 200ms ease',
                               }}
                             >
                               <span>{s.label[lang]}</span>
                               <span
                                 style={{
-                                  width: 10,
-                                  height: 10,
+                                  width: 9,
+                                  height: 9,
                                   borderRadius: '50%',
                                   background: accent,
-                                  boxShadow: selected ? `0 0 10px ${accent}` : 'none',
                                 }}
                               />
                               {selected && (
                                 <span
                                   style={{
                                     position: 'absolute',
-                                    top: 5,
-                                    right: 5,
-                                    width: 14,
-                                    height: 14,
+                                    top: 4,
+                                    right: 4,
+                                    width: 13,
+                                    height: 13,
                                     borderRadius: 4,
                                     background: accent,
                                     color: '#141210',
@@ -544,9 +525,49 @@ export function MacOSAppShowcase({
                                     placeItems: 'center',
                                   }}
                                 >
-                                  <Check size={9} strokeWidth={3} />
+                                  <Check size={8} strokeWidth={3} />
                                 </span>
                               )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Heading Style Card (Exact match to Settings -> Appearance) */}
+                    <div
+                      style={{
+                        padding: 16,
+                        borderRadius: 14,
+                        background: 'var(--bg-elevated)',
+                        border: '1px solid var(--border-subtle)',
+                      }}
+                    >
+                      <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 10 }}>
+                        {lang === 'ru' ? 'Стиль заголовков' : 'Heading Style'}
+                      </div>
+                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 8 }}>
+                        {headingStyles.map((label, idx) => {
+                          const active = headingStyle === idx;
+                          return (
+                            <button
+                              key={label}
+                              type="button"
+                              onClick={() => setHeadingStyle(idx)}
+                              style={{
+                                padding: '9px 8px',
+                                borderRadius: 10,
+                                border: active
+                                  ? '1.5px solid var(--accent)'
+                                  : '1px solid var(--border-subtle)',
+                                background: active ? 'var(--accent-soft)' : 'var(--bg-surface)',
+                                color: 'var(--text-primary)',
+                                cursor: 'pointer',
+                                textAlign: 'center',
+                              }}
+                            >
+                              <div style={{ fontSize: 13, fontWeight: 700 }}>Corevia</div>
+                              <div style={{ fontSize: 10, color: 'var(--text-muted)', marginTop: 2 }}>{label}</div>
                             </button>
                           );
                         })}
@@ -558,13 +579,13 @@ export function MacOSAppShowcase({
                 {activeTab === 'dashboard' && (
                   <motion.div
                     key="dashboard"
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.28 }}
-                    style={{ display: 'flex', flexDirection: 'column', gap: 16 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.24 }}
+                    style={{ display: 'flex', flexDirection: 'column', gap: 14 }}
                   >
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 12 }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 10 }}>
                       {[
                         { label: lang === 'ru' ? 'Выручка (месяц)' : 'Monthly Revenue', val: '$148,420', delta: '+18.4%' },
                         { label: lang === 'ru' ? 'Активные сделки' : 'Active Deals', val: '42', delta: '+6' },
@@ -574,14 +595,14 @@ export function MacOSAppShowcase({
                         <div
                           key={kpi.label}
                           style={{
-                            padding: 16,
-                            borderRadius: 14,
+                            padding: 15,
+                            borderRadius: 12,
                             background: 'var(--bg-elevated)',
                             border: '1px solid var(--border-subtle)',
                           }}
                         >
                           <div style={{ fontSize: 11, color: 'var(--text-muted)', marginBottom: 6 }}>{kpi.label}</div>
-                          <div style={{ fontSize: 22, fontWeight: 700, marginBottom: 4 }}>{kpi.val}</div>
+                          <div style={{ fontSize: 21, fontWeight: 700, marginBottom: 4 }}>{kpi.val}</div>
                           <div style={{ fontSize: 11, color: 'var(--success)', fontWeight: 600 }}>{kpi.delta}</div>
                         </div>
                       ))}
@@ -589,8 +610,8 @@ export function MacOSAppShowcase({
 
                     <div
                       style={{
-                        padding: 18,
-                        borderRadius: 16,
+                        padding: 16,
+                        borderRadius: 14,
                         background: 'var(--bg-elevated)',
                         border: '1px solid var(--border-subtle)',
                       }}
@@ -598,16 +619,16 @@ export function MacOSAppShowcase({
                       <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 14 }}>
                         {lang === 'ru' ? 'Динамика закрытых сделок' : 'Closed Deals Momentum'}
                       </div>
-                      <div style={{ display: 'flex', alignItems: 'flex-end', gap: 10, height: 140 }}>
+                      <div style={{ display: 'flex', alignItems: 'flex-end', gap: 10, height: 160 }}>
                         {[42, 58, 49, 71, 66, 84, 79, 94, 88, 100].map((h, i) => (
                           <motion.div
                             key={i}
                             initial={{ height: 0 }}
                             animate={{ height: `${h}%` }}
-                            transition={{ duration: 0.55, delay: i * 0.04, ease: [0.22, 1, 0.36, 1] }}
+                            transition={{ duration: 0.5, delay: i * 0.04 }}
                             style={{
                               flex: 1,
-                              borderRadius: '8px 8px 4px 4px',
+                              borderRadius: '6px 6px 3px 3px',
                               background:
                                 i >= 8
                                   ? 'var(--accent)'
@@ -623,19 +644,19 @@ export function MacOSAppShowcase({
                 {activeTab === 'deals' && (
                   <motion.div
                     key="deals"
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.28 }}
-                    style={{ display: 'flex', flexDirection: 'column', gap: 12 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.24 }}
+                    style={{ display: 'flex', flexDirection: 'column', gap: 10 }}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
                       <div style={{ fontSize: 15, fontWeight: 700 }}>
                         {lang === 'ru' ? 'Воронка сделок' : 'Deals Pipeline'}
                       </div>
-                      <span className="pill-badge" style={{ fontSize: 11 }}>
+                      <button type="button" className="cv-chip active">
                         <FileSpreadsheet size={12} /> Export .xlsx
-                      </span>
+                      </button>
                     </div>
                     {[
                       { id: '#26.7247', client: 'Helios Packaging B.V.', stage: 'NEGOTIATION', amount: '$24,900', color: 'var(--warning)' },
@@ -646,8 +667,8 @@ export function MacOSAppShowcase({
                       <div
                         key={deal.id}
                         style={{
-                          padding: '14px 16px',
-                          borderRadius: 14,
+                          padding: '13px 15px',
+                          borderRadius: 12,
                           background: 'var(--bg-elevated)',
                           border: '1px solid var(--border-subtle)',
                           display: 'flex',
@@ -674,86 +695,100 @@ export function MacOSAppShowcase({
                 {activeTab === 'chats' && (
                   <motion.div
                     key="chats"
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.28 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.24 }}
                     style={{
                       display: 'grid',
-                      gridTemplateColumns: '200px 1fr',
-                      gap: 14,
-                      height: 440,
+                      gridTemplateColumns: '190px 1fr 165px',
+                      gap: 12,
+                      height: 460,
                     }}
                   >
-                    {/* Chat List */}
+                    {/* Left: Search + Filters + Thread List */}
                     <div
                       style={{
-                        borderRadius: 14,
+                        borderRadius: 12,
                         background: 'var(--bg-elevated)',
                         border: '1px solid var(--border-subtle)',
-                        padding: 12,
+                        padding: 10,
                         display: 'flex',
                         flexDirection: 'column',
                         justifyContent: 'space-between',
                       }}
                     >
                       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                        {[
-                          { name: 'daniil', msg: 'security-architecture.svg', active: true },
-                          { name: 'Sales Core', msg: 'КП отправлено клиенту', active: false },
-                          { name: 'AI Fox', msg: 'Сводка по Q4 готова', active: false },
-                        ].map((c) => (
-                          <div
-                            key={c.name}
+                        <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
+                          {['Все', 'Новые', 'Группы'].map((f, idx) => (
+                            <button
+                              key={f}
+                              type="button"
+                              onClick={() => setChatFilter(idx)}
+                              className={`cv-chip ${chatFilter === idx ? 'active' : ''}`}
+                              style={{ padding: '3px 7px', fontSize: 10.5 }}
+                            >
+                              {f}
+                            </button>
+                          ))}
+                        </div>
+                        <div
+                          style={{
+                            padding: '9px',
+                            borderRadius: 10,
+                            background: 'var(--accent-soft)',
+                            border: '1px solid color-mix(in srgb, var(--accent) 42%, transparent)',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: 8,
+                          }}
+                        >
+                          <span
                             style={{
-                              padding: '10px',
-                              borderRadius: 10,
-                              background: c.active ? 'var(--accent-soft)' : 'transparent',
-                              border: c.active
-                                ? '1px solid color-mix(in srgb, var(--accent) 30%, transparent)'
-                                : '1px solid transparent',
+                              width: 28,
+                              height: 28,
+                              borderRadius: 8,
+                              background: 'var(--bg-surface)',
+                              display: 'grid',
+                              placeItems: 'center',
+                              fontSize: 11,
+                              fontWeight: 700,
                             }}
                           >
-                            <div style={{ fontSize: 12, fontWeight: 600 }}>{c.name}</div>
-                            <div
-                              style={{
-                                fontSize: 11,
-                                color: 'var(--text-muted)',
-                                whiteSpace: 'nowrap',
-                                overflow: 'hidden',
-                                textOverflow: 'ellipsis',
-                              }}
-                            >
-                              {c.msg}
+                            D
+                          </span>
+                          <div style={{ minWidth: 0 }}>
+                            <div style={{ fontSize: 12, fontWeight: 600 }}>daniil</div>
+                            <div style={{ fontSize: 10, color: 'var(--text-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                              security-architecture.svg
                             </div>
                           </div>
-                        ))}
+                        </div>
                       </div>
 
                       <div
                         style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: 8,
-                          padding: '8px 10px',
-                          borderRadius: 12,
+                          width: 34,
+                          height: 34,
+                          borderRadius: '50%',
                           background: 'var(--accent-soft)',
+                          border: '1px solid var(--accent)',
+                          display: 'grid',
+                          placeItems: 'center',
                           color: 'var(--accent)',
-                          fontSize: 11,
-                          fontWeight: 600,
                         }}
                       >
-                        <Sparkles size={14} /> Holographic AI Fox
+                        <Sparkles size={15} />
                       </div>
                     </div>
 
-                    {/* Active Chat */}
+                    {/* Center: Conversation */}
                     <div
                       style={{
-                        borderRadius: 14,
+                        borderRadius: 12,
                         background: 'var(--bg-elevated)',
                         border: '1px solid var(--border-subtle)',
-                        padding: 14,
+                        padding: 12,
                         display: 'flex',
                         flexDirection: 'column',
                         justifyContent: 'space-between',
@@ -770,44 +805,46 @@ export function MacOSAppShowcase({
                       >
                         <div>
                           <div style={{ fontSize: 13, fontWeight: 600 }}>daniil</div>
-                          <div style={{ fontSize: 11, color: 'var(--success)' }}>AES-256-GCM · E2EE</div>
+                          <div style={{ fontSize: 10.5, color: 'var(--text-muted)' }}>@daniil · Пользователь</div>
                         </div>
-                        <span className="pill-badge" style={{ fontSize: 10, padding: '4px 10px' }}>
-                          <ShieldCheck size={12} /> Verified
-                        </span>
+                        <div style={{ display: 'flex', gap: 6 }}>
+                          <span className="cv-chip" style={{ fontSize: 10.5, padding: '4px 8px' }}>Сводка ИИ</span>
+                          <span className="cv-chip active" style={{ fontSize: 10.5, padding: '4px 8px' }}>Детали</span>
+                        </div>
                       </div>
 
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: 10, padding: '14px 0' }}>
-                        <div
-                          style={{
-                            alignSelf: 'flex-end',
-                            padding: '10px 14px',
-                            borderRadius: '14px 14px 4px 14px',
-                            background: 'var(--accent-soft)',
-                            border: '1px solid color-mix(in srgb, var(--accent) 30%, transparent)',
-                            fontSize: 12,
-                          }}
-                        >
-                          Привет! Отправил схему безопасности для релиза macOS.
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: '12px 0' }}>
+                        <div style={{ alignSelf: 'center', fontSize: 10, color: 'var(--text-muted)', padding: '2px 8px', borderRadius: 6, background: 'var(--bg-surface)' }}>
+                          26 декабря
                         </div>
                         <div
                           style={{
                             alignSelf: 'flex-end',
-                            padding: '10px 14px',
-                            borderRadius: '14px 14px 4px 14px',
-                            background: 'var(--bg-surface)',
-                            border: '1px solid var(--border-subtle)',
+                            padding: '8px 12px',
+                            borderRadius: 11,
+                            background: 'var(--accent-soft)',
+                            border: '1px solid color-mix(in srgb, var(--accent) 35%, transparent)',
                             fontSize: 12,
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: 10,
                           }}
                         >
-                          <span className="pill-badge" style={{ fontSize: 10, padding: '2px 7px' }}>
-                            SVG
-                          </span>
+                          Привет!
+                        </div>
+                        <div
+                          style={{
+                            alignSelf: 'flex-end',
+                            padding: '8px 12px',
+                            borderRadius: 11,
+                            background: 'var(--accent-soft)',
+                            border: '1px solid color-mix(in srgb, var(--accent) 35%, transparent)',
+                            fontSize: 11.5,
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: 8,
+                          }}
+                        >
+                          <span className="cv-chip active" style={{ fontSize: 9.5, padding: '2px 6px' }}>SVG</span>
                           <span>security-architecture.svg</span>
-                          <span style={{ color: 'var(--text-muted)', fontSize: 11 }}>5.9 KB</span>
+                          <span style={{ color: 'var(--text-muted)', fontSize: 10 }}>5.9 КБ</span>
                         </div>
                       </div>
 
@@ -815,20 +852,70 @@ export function MacOSAppShowcase({
                         style={{
                           display: 'flex',
                           alignItems: 'center',
-                          gap: 10,
-                          padding: '9px 12px',
-                          borderRadius: 12,
+                          gap: 8,
+                          padding: '8px 11px',
+                          borderRadius: 10,
                           background: 'var(--bg-surface)',
                           border: '1px solid var(--border-subtle)',
                           color: 'var(--text-muted)',
-                          fontSize: 12,
+                          fontSize: 11.5,
                         }}
                       >
-                        <Paperclip size={14} />
-                        <span style={{ flex: 1 }}>
-                          {lang === 'ru' ? 'Написать зашифрованное сообщение...' : 'Write an encrypted message...'}
-                        </span>
-                        <Send size={14} color="var(--accent)" />
+                        <Paperclip size={13} />
+                        <span style={{ flex: 1 }}>Написать сообщение...</span>
+                        <Send size={13} color="var(--accent)" />
+                      </div>
+                    </div>
+
+                    {/* Right: Details Panel */}
+                    <div
+                      style={{
+                        borderRadius: 12,
+                        background: 'var(--bg-elevated)',
+                        border: '1px solid var(--border-subtle)',
+                        padding: 12,
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: 12,
+                      }}
+                    >
+                      <div style={{ textAlign: 'center' }}>
+                        <div
+                          style={{
+                            width: 38,
+                            height: 38,
+                            borderRadius: 10,
+                            background: 'var(--bg-surface)',
+                            border: '1px solid var(--border-subtle)',
+                            display: 'grid',
+                            placeItems: 'center',
+                            margin: '0 auto 6px',
+                            fontWeight: 700,
+                          }}
+                        >
+                          D
+                        </div>
+                        <div style={{ fontSize: 12.5, fontWeight: 600 }}>daniil</div>
+                        <div style={{ fontSize: 10, color: 'var(--text-muted)' }}>@daniil · Пользователь</div>
+                      </div>
+
+                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, borderTop: '1px solid var(--border-subtle)', paddingTop: 10 }}>
+                        <span style={{ color: 'var(--text-muted)' }}>Сообщений</span>
+                        <span style={{ color: 'var(--accent)', fontWeight: 700 }}>3</span>
+                      </div>
+
+                      <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>Общие файлы</div>
+                      <div
+                        style={{
+                          padding: 8,
+                          borderRadius: 8,
+                          background: 'var(--bg-surface)',
+                          border: '1px solid var(--border-subtle)',
+                          fontSize: 10.5,
+                        }}
+                      >
+                        <div style={{ fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis' }}>security-architecture.svg</div>
+                        <div style={{ color: 'var(--text-muted)', fontSize: 9.5 }}>5.9 КБ</div>
                       </div>
                     </div>
                   </motion.div>
@@ -837,80 +924,69 @@ export function MacOSAppShowcase({
                 {activeTab === 'notifications' && (
                   <motion.div
                     key="notifications"
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.28 }}
-                    style={{ display: 'flex', flexDirection: 'column', gap: 12 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.24 }}
+                    style={{ display: 'flex', flexDirection: 'column', gap: 11 }}
                   >
-                    <div
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        flexWrap: 'wrap',
-                        gap: 10,
-                      }}
-                    >
-                      <div style={{ display: 'flex', gap: 6 }}>
-                        {['Все', 'Новые', 'Финансы', 'Чаты'].map((f, idx) => (
-                          <button
-                            key={f}
-                            type="button"
-                            onClick={() => setNotifFilter(idx)}
-                            style={{
-                              padding: '5px 12px',
-                              borderRadius: 10,
-                              border:
-                                notifFilter === idx
-                                  ? '1px solid var(--accent)'
-                                  : '1px solid var(--border-subtle)',
-                              background: notifFilter === idx ? 'var(--accent-soft)' : 'var(--bg-elevated)',
-                              color: notifFilter === idx ? 'var(--accent)' : 'var(--text-secondary)',
-                              fontSize: 12,
-                              cursor: 'pointer',
-                            }}
-                          >
-                            {f}
-                          </button>
-                        ))}
+                    {/* Header Row */}
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                        <span style={{ fontSize: 16, fontWeight: 700 }}>Уведомления</span>
+                        <span className="cv-chip active" style={{ padding: '2px 8px', fontSize: 11 }}>99+</span>
                       </div>
-                      <div style={{ display: 'flex', gap: 8 }}>
-                        <span className="pill-badge" style={{ fontSize: 11 }}>
-                          <Moon size={11} /> Тихий
-                        </span>
-                        <span className="pill-badge" style={{ fontSize: 11 }}>
-                          <CheckCheck size={11} /> Прочитать все
-                        </span>
+                      <div style={{ display: 'flex', gap: 6 }}>
+                        <button type="button" className="cv-chip"><Moon size={12} /> Тихий</button>
+                        <button type="button" className="cv-chip"><CheckCheck size={12} /> Прочитать все</button>
                       </div>
                     </div>
 
+                    {/* Filter Chips */}
+                    <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                      {['Все', 'Новые', 'Финансы', 'Чаты', 'Задачи'].map((f, idx) => (
+                        <button
+                          key={f}
+                          type="button"
+                          onClick={() => setNotifFilter(idx)}
+                          className={`cv-chip ${notifFilter === idx ? 'active' : ''}`}
+                        >
+                          {f}
+                        </button>
+                      ))}
+                    </div>
+
+                    {/* Notification Cards */}
                     {[
                       {
+                        icon: Bell,
                         title: 'Повторная продажа',
                         body: 'Клиент «Cobalt Dynamics s.r.o.» оформил повторный заказ #26.7245',
                         time: '26.12',
                       },
                       {
+                        icon: Package,
                         title: 'Назначен новый заказ',
-                        body: 'Вам назначен заказ #26.7247 (Helios Packaging B.V., Сумма: $2,093.00)',
+                        body: 'Вам назначен заказ #26.7247 (Helios Packaging B.V., Сумма: 209.30)',
                         time: '26.12',
                       },
                       {
+                        icon: Bell,
                         title: 'Повторная продажа',
-                        body: 'Клиент «Solstice Materials OÜ» оформил заказ #26.7246',
+                        body: 'Клиент «Solstice Materials OÜ» оформил повторный заказ #26.7246',
                         time: '26.12',
                       },
                     ].map((n, idx) => {
                       const hovered = hoveredNotif === idx;
+                      const Icon = n.icon;
                       return (
                         <div
                           key={idx}
                           onMouseEnter={() => setHoveredNotif(idx)}
                           onMouseLeave={() => setHoveredNotif(null)}
                           style={{
-                            padding: '14px 16px',
-                            borderRadius: 14,
+                            padding: '12px 14px',
+                            borderRadius: 12,
                             background: 'var(--bg-elevated)',
                             border: '1px solid var(--border-subtle)',
                             display: 'flex',
@@ -920,10 +996,27 @@ export function MacOSAppShowcase({
                             cursor: 'pointer',
                           }}
                         >
-                          <div>
-                            <div style={{ fontSize: 13, fontWeight: 600 }}>{n.title}</div>
-                            <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginTop: 2 }}>
-                              {n.body}
+                          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                            <div
+                              style={{
+                                width: 34,
+                                height: 34,
+                                borderRadius: 9,
+                                background: 'var(--accent-soft)',
+                                border: '1px solid color-mix(in srgb, var(--accent) 35%, transparent)',
+                                display: 'grid',
+                                placeItems: 'center',
+                                color: 'var(--accent)',
+                                flexShrink: 0,
+                              }}
+                            >
+                              <Icon size={15} />
+                            </div>
+                            <div>
+                              <div style={{ fontSize: 13, fontWeight: 600 }}>{n.title}</div>
+                              <div style={{ fontSize: 11.5, color: 'var(--text-secondary)', marginTop: 2 }}>
+                                {n.body}
+                              </div>
                             </div>
                           </div>
 
@@ -931,17 +1024,9 @@ export function MacOSAppShowcase({
                             <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>{n.time}</span>
                             <motion.div
                               initial={false}
-                              animate={{
-                                width: hovered ? 44 : 0,
-                                opacity: hovered ? 1 : 0,
-                              }}
-                              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                              style={{
-                                display: 'flex',
-                                alignItems: 'center',
-                                gap: 8,
-                                overflow: 'hidden',
-                              }}
+                              animate={{ width: hovered ? 42 : 0, opacity: hovered ? 1 : 0 }}
+                              transition={{ duration: 0.2 }}
+                              style={{ display: 'flex', alignItems: 'center', gap: 8, overflow: 'hidden' }}
                             >
                               <Check size={15} color="var(--success)" />
                               <X size={15} color="var(--danger)" />
@@ -950,6 +1035,26 @@ export function MacOSAppShowcase({
                         </div>
                       );
                     })}
+
+                    {/* Pagination Footer */}
+                    <div
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        paddingTop: 6,
+                        fontSize: 12,
+                        color: 'var(--text-muted)',
+                      }}
+                    >
+                      <button type="button" className="cv-chip" style={{ padding: '5px 9px' }}>
+                        <ArrowLeft size={13} />
+                      </button>
+                      <span>1 / 886</span>
+                      <button type="button" className="cv-chip" style={{ padding: '5px 9px' }}>
+                        <ArrowRight size={13} />
+                      </button>
+                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>

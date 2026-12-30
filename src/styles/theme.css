@@ -155,48 +155,51 @@ textarea {
 .pill-badge {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: 999px;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 9px;
   font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.02em;
-  background: var(--accent-soft);
+  letter-spacing: 0.01em;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   color: var(--accent);
-  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--border-subtle));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 13px 26px;
-  border-radius: 14px;
-  border: none;
+  gap: 9px;
+  padding: 12px 24px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 80%, #ffffff 20%);
   background: var(--accent);
   color: var(--text-on-accent);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   text-decoration: none;
-  box-shadow: 0 8px 28px var(--accent-glow);
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, filter 220ms ease;
+  box-shadow: 0 10px 30px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, filter 200ms ease;
 }
 
 .btn-primary:hover {
-  transform: translateY(-2px);
+  transform: translateY(-1.5px);
   filter: brightness(1.06);
-  box-shadow: 0 14px 36px var(--accent-glow);
+  box-shadow: 0 14px 36px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.32);
 }
 
 .btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 13px 24px;
-  border-radius: 14px;
+  gap: 9px;
+  padding: 12px 22px;
+  border-radius: 12px;
   border: 1px solid var(--border-medium);
   background: var(--bg-glass);
   color: var(--text-primary);
@@ -204,12 +207,42 @@ textarea {
   font-weight: 500;
   cursor: pointer;
   text-decoration: none;
-  backdrop-filter: blur(16px);
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, background-color 220ms ease;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, background-color 200ms ease;
 }
 
 .btn-secondary:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent);
-  background: var(--bg-card-hover);
+  transform: translateY(-1.5px);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border-medium));
+  background: var(--accent-soft);
+}
+
+/* Corevia Desktop exact chip & button tokens */
+.cv-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-glass);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.cv-chip:hover {
+  border-color: var(--border-medium);
+  color: var(--text-primary);
+}
+
+.cv-chip.active {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 65%, transparent);
+  color: var(--text-primary);
+  font-weight: 600;
 }
