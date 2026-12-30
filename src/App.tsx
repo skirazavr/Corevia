@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Check, Shield, Sparkles, Cpu } from 'lucide-react';
 import { Lang, TRANSLATIONS } from './i18n/translations';
 import { SEASONS } from './data/seasons';
@@ -115,6 +115,15 @@ export function App() {
           onThemeToggle={handleThemeToggle}
         />
 
+        {/* Seamless Language Crossfade Wrapper */}
+        <AnimatePresence mode="wait">
+          <motion.main
+            key={lang}
+            initial={{ opacity: 0, filter: 'blur(4px)' }}
+            animate={{ opacity: 1, filter: 'blur(0px)' }}
+            exit={{ opacity: 0, filter: 'blur(4px)' }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+          >
         {/* Hero Section */}
         <section style={{ padding: '92px 0 40px', textAlign: 'center' }}>
           <div className="container" style={{ maxWidth: 920 }}>
@@ -237,17 +246,11 @@ export function App() {
               {t.features.items.map((item, idx) => (
                 <motion.article
                   key={item.title}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.5, delay: idx * 0.05 }}
-                  whileHover={{ y: -4 }}
-                  className="glass-panel"
-                  style={{
-                    borderRadius: 20,
-                    padding: 26,
-                    boxShadow: 'var(--shadow-card)',
-                  }}
+                  viewport={{ once: true, amount: 0.18 }}
+                  transition={{ duration: 0.48, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
+                  className="cv-card"
                 >
                   <span
                     className="pill-badge"
@@ -298,14 +301,9 @@ export function App() {
                   key={card.title}
                   initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.5, delay: idx * 0.06 }}
-                  className="glass-panel"
-                  style={{
-                    borderRadius: 20,
-                    padding: 26,
-                    borderTop: '2px solid var(--accent)',
-                  }}
+                  viewport={{ once: true, amount: 0.18 }}
+                  transition={{ duration: 0.48, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                  className="cv-card"
                 >
                   <div
                     style={{
@@ -360,17 +358,12 @@ export function App() {
               {t.pricing.plans.map((plan) => (
                 <div
                   key={plan.name}
-                  className="glass-panel"
+                  className={`cv-card ${plan.featured ? 'featured' : ''}`}
                   style={{
-                    borderRadius: 24,
                     padding: 30,
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'space-between',
-                    border: plan.featured
-                      ? '1.5px solid var(--accent)'
-                      : '1px solid var(--border-subtle)',
-                    boxShadow: plan.featured ? '0 20px 60px var(--accent-glow)' : 'var(--shadow-card)',
                   }}
                 >
                   <div>
@@ -449,6 +442,8 @@ export function App() {
             </div>
           </div>
         </footer>
+          </motion.main>
+        </AnimatePresence>
       </div>
     </div>
   );

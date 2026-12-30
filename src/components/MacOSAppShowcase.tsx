@@ -68,100 +68,38 @@ export function MacOSAppShowcase({ t, lang }: MacOSAppShowcaseProps) {
           </p>
         </div>
 
-        {/* Window Frame */}
+        {/* Native macOS Desktop Frame with Unified Sidebar Toolbar */}
         <div
-          className="glass-panel"
           style={{
-            borderRadius: 18,
+            borderRadius: 16,
             overflow: 'hidden',
             boxShadow: 'var(--shadow-window)',
             border: '1px solid var(--border-medium)',
             background: 'var(--bg-surface)',
           }}
         >
-          {/* Titlebar */}
-          <div
-            style={{
-              height: 44,
-              padding: '0 16px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              borderBottom: '1px solid var(--border-subtle)',
-              background: 'var(--bg-glass-strong)',
-              gap: 12,
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 80 }}>
-              <span style={{ width: 12, height: 12, borderRadius: '50%', background: '#ff5f57' }} />
-              <span style={{ width: 12, height: 12, borderRadius: '50%', background: '#febc2e' }} />
-              <span style={{ width: 12, height: 12, borderRadius: '50%', background: '#28c840' }} />
-            </div>
-
-            <div
-              style={{
-                flex: '0 1 360px',
-                display: 'flex',
-                alignItems: 'center',
-                gap: 8,
-                padding: '5px 12px',
-                borderRadius: 9,
-                background: 'var(--bg-elevated)',
-                border: '1px solid var(--border-subtle)',
-                color: 'var(--text-muted)',
-                fontSize: 12,
-              }}
-            >
-              <Search size={13} />
-              <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                {t.macosShowcase.searchPlaceholder}
-              </span>
-              <kbd
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: 10,
-                  padding: '2px 6px',
-                  borderRadius: 6,
-                  background: 'var(--bg-surface)',
-                  border: '1px solid var(--border-subtle)',
-                  color: 'var(--text-secondary)',
-                }}
-              >
-                ⌘K
-              </kbd>
-            </div>
-
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 7,
-                minWidth: 80,
-                justifyContent: 'flex-end',
-                fontSize: 11,
-                color: 'var(--text-muted)',
-              }}
-            >
-              <Lock size={12} color="var(--success)" />
-              <span style={{ fontFamily: 'var(--font-mono)' }}>E2EE</span>
-            </div>
-          </div>
-
-          {/* App Body */}
+          {/* App Body: Full-height Vibrancy Sidebar + Content Column */}
           <div className="macos-body-grid">
-            {/* Sidebar */}
+            {/* Native macOS Vibrancy Sidebar (Traffic lights live inside top-left of sidebar) */}
             <aside
+              className="macos-vibrancy-sidebar"
               style={{
-                borderRight: '1px solid var(--border-subtle)',
-                background: 'var(--bg-glass)',
-                padding: '14px 10px',
+                padding: '16px 12px 14px',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
                 gap: 16,
               }}
             >
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+              <div>
+                {/* Traffic Lights inside Sidebar Header (authentic macOS Sequoia/Sonoma) */}
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '2px 6px 18px' }}>
+                  <span style={{ width: 12, height: 12, borderRadius: '50%', background: '#ff5f57', boxShadow: 'inset 0 0 0 0.5px rgba(0,0,0,0.2)' }} />
+                  <span style={{ width: 12, height: 12, borderRadius: '50%', background: '#febc2e', boxShadow: 'inset 0 0 0 0.5px rgba(0,0,0,0.2)' }} />
+                  <span style={{ width: 12, height: 12, borderRadius: '50%', background: '#28c840', boxShadow: 'inset 0 0 0 0.5px rgba(0,0,0,0.2)' }} />
+                </div>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
                 {tabs.map((tab) => {
                   const Icon = tab.icon;
                   const active = activeTab === tab.id;
@@ -208,6 +146,7 @@ export function MacOSAppShowcase({ t, lang }: MacOSAppShowcaseProps) {
                     </button>
                   );
                 })}
+                </div>
               </div>
 
               {/* Bottom TeamSignalGlyph */}
@@ -251,8 +190,71 @@ export function MacOSAppShowcase({ t, lang }: MacOSAppShowcaseProps) {
               </div>
             </aside>
 
-            {/* Main Viewport */}
-            <div style={{ padding: '20px 22px', minHeight: 490 }}>
+            {/* Main Content Column with Unified macOS Toolbar */}
+            <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+              {/* Unified Toolbar */}
+              <div
+                style={{
+                  height: 48,
+                  padding: '0 22px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: 14,
+                  borderBottom: '1px solid var(--border-subtle)',
+                }}
+              >
+                <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)' }}>
+                  {tabs.find((tb) => tb.id === activeTab)?.label}
+                </div>
+
+                <div
+                  style={{
+                    flex: '0 1 280px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 8,
+                    padding: '5px 10px',
+                    borderRadius: 8,
+                    background: 'var(--bg-elevated)',
+                    border: '1px solid var(--border-subtle)',
+                    color: 'var(--text-muted)',
+                    fontSize: 11.5,
+                  }}
+                >
+                  <Search size={12} />
+                  <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    {t.macosShowcase.searchPlaceholder}
+                  </span>
+                  <kbd
+                    style={{
+                      fontFamily: 'var(--font-mono)',
+                      fontSize: 10,
+                      padding: '1px 5px',
+                      borderRadius: 5,
+                      background: 'var(--bg-surface)',
+                      border: '1px solid var(--border-subtle)',
+                      color: 'var(--text-secondary)',
+                    }}
+                  >
+                    ⌘K
+                  </kbd>
+                </div>
+
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, color: 'var(--text-muted)' }}>
+                  <Lock size={12} color="var(--success)" />
+                  <span style={{ fontFamily: 'var(--font-mono)' }}>E2EE</span>
+                </div>
+              </div>
+
+              {/* Viewport with smooth cross-fade */}
+              <motion.div
+                key={activeTab}
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                style={{ padding: '20px 22px', minHeight: 460 }}
+              >
               {activeTab === 'dashboard' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 10 }}>
@@ -754,6 +756,7 @@ export function MacOSAppShowcase({ t, lang }: MacOSAppShowcaseProps) {
                   </div>
                 </div>
               )}
+              </motion.div>
             </div>
           </div>
         </div>
