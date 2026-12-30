@@ -16,8 +16,8 @@ const SCENARIOS: CliScenario[] = [
     label: 'cargo dist',
     command: 'cargo dist --target aarch64-apple-darwin',
     lines: [
-      { text: '   Compiling corevia-core v2.4.0 (Rust 2024)', tone: 'muted' },
-      { text: '   Compiling corevia-gui v2.4.0 (Iced 0.14 / wgpu)', tone: 'muted' },
+      { text: '   Compiling corevia-core (Rust)', tone: 'muted' },
+      { text: '   Compiling corevia-gui (Iced / wgpu)', tone: 'muted' },
       { text: '   Packing i18n.cdf   [EN, RU, BE]        -> sha256:9f4c...e81a', tone: 'info' },
       { text: '   Packing assets.cdf [Merriweather, SVG] -> sha256:4b12...09d2', tone: 'info' },
       { text: '   Packing theme.cdf  [11 WGSL Shaders]   -> sha256:7c88...a31f', tone: 'info' },
@@ -30,8 +30,8 @@ const SCENARIOS: CliScenario[] = [
     label: 'corevia-server',
     command: 'corevia-server status --cluster',
     lines: [
-      { text: '●  Corevia Server 2.4.0 — PostgreSQL 17 + STOMP WebSocket', tone: 'accent' },
-      { text: '   TLS 1.3 Pinning : active (SHA-256 verified)', tone: 'info' },
+      { text: '●  Corevia Server — PostgreSQL + STOMP WebSocket', tone: 'accent' },
+      { text: '   TLS Pinning     : active (SHA-256 verified)', tone: 'info' },
       { text: '   Active Sessions : 14 macOS · 9 Windows (0.4ms avg RTT)', tone: 'muted' },
       { text: '   E2EE Chat Rooms : 38 rooms (AES-256-GCM)', tone: 'muted' },
       { text: '   AI Oversight    : 0 security flags · Ollama + Gemini ready', tone: 'success' },

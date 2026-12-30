@@ -87,20 +87,20 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       cta: 'Запросить доступ',
     },
     hero: {
-      badge: 'Rust 2024 · Iced 0.14 (wgpu) · WGSL Shaders',
+      badge: 'Rust · Iced (wgpu) · WGSL Shaders',
       titleLine1: 'Нативная CRM без браузера,',
       titleLine2: 'созданная на скорости GPU.',
       subtitle:
         'Corevia Desktop и Corevia Server объединяют сделки, зашифрованные командные чаты, голографического ИИ-ассистента и 11 сезонных WGSL-тем в одном нативном приложении для macOS и Windows.',
       primaryCta: 'Посмотреть интерфейс',
       secondaryCta: 'Смотреть архитектуру',
-      platforms: 'macOS (Apple Silicon & Intel) · Windows 11 · Zero Electron',
+      platforms: 'macOS (Apple Silicon & Intel) · Windows · Zero Electron',
     },
     scrollManifesto: {
       eyebrow: 'ПРОЦЕДУРНАЯ ИНЖЕНЕРИЯ',
       lines: [
         'Никакого Electron и тяжёлого Chromium в фоне.',
-        'Нативный Rust 2024 и прямой рендеринг на GPU через wgpu.',
+        'Нативный Rust и прямой рендеринг на GPU через wgpu.',
         'AES-256-GCM чаты, аппаратные Passkey и живой STOMP WebSocket.',
         'Один шрифт Merriweather, 11 сезонных шейдеров и мгновенный отклик.',
       ],
@@ -129,7 +129,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       items: [
         {
           tag: 'GPU UI',
-          title: 'Iced 0.14 + WGSL шейдеры',
+          title: 'Iced + WGSL шейдеры',
           desc: 'Плавные 120 FPS анимации, матовое стекло, кэширование статических слоёв и умный 30 FPS idle-режим для экономии батареи.',
         },
         {
@@ -245,20 +245,20 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       cta: 'Request Access',
     },
     hero: {
-      badge: 'Rust 2024 · Iced 0.14 (wgpu) · WGSL Shaders',
+      badge: 'Rust · Iced (wgpu) · WGSL Shaders',
       titleLine1: 'Native CRM without a browser,',
       titleLine2: 'crafted at GPU speed.',
       subtitle:
         'Corevia Desktop and Corevia Server unite deals, encrypted team chats, a holographic AI assistant, and 11 seasonal WGSL themes in one native app for macOS and Windows.',
       primaryCta: 'Explore Interface',
       secondaryCta: 'View Architecture',
-      platforms: 'macOS (Apple Silicon & Intel) · Windows 11 · Zero Electron',
+      platforms: 'macOS (Apple Silicon & Intel) · Windows · Zero Electron',
     },
     scrollManifesto: {
       eyebrow: 'PROCEDURAL ENGINEERING',
       lines: [
         'Zero Electron. Zero bloated Chromium running in the background.',
-        'Pure Rust 2024 with direct GPU rendering powered by wgpu.',
+        'Pure Rust with direct GPU rendering powered by wgpu.',
         'AES-256-GCM team chats, hardware Passkeys, and live STOMP WebSockets.',
         'Merriweather typography, 11 seasonal shaders, and instant response.',
       ],
@@ -287,7 +287,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       items: [
         {
           tag: 'GPU UI',
-          title: 'Iced 0.14 + WGSL Shaders',
+          title: 'Iced + WGSL Shaders',
           desc: 'Silky 120 FPS transitions, frosted glass surfaces, cached static canvases, and smart 30 FPS idle throttling.',
         },
         {
@@ -403,20 +403,20 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       cta: 'Запытаць доступ',
     },
     hero: {
-      badge: 'Rust 2024 · Iced 0.14 (wgpu) · WGSL Shaders',
+      badge: 'Rust · Iced (wgpu) · WGSL Shaders',
       titleLine1: 'Натыўная CRM без браўзера,',
       titleLine2: 'створаная на хуткасці GPU.',
       subtitle:
         'Corevia Desktop і Corevia Server аб’ядноўваюць здзелкі, зашыфраваныя камандныя чаты, галаграфічнага ІІ-асістэнта і 11 сезонных WGSL-тэм у адным натыўным дадатку для macOS і Windows.',
       primaryCta: 'Паглядзець інтэрфейс',
       secondaryCta: 'Глядзець архітэктуру',
-      platforms: 'macOS (Apple Silicon & Intel) · Windows 11 · Zero Electron',
+      platforms: 'macOS (Apple Silicon & Intel) · Windows · Zero Electron',
     },
     scrollManifesto: {
       eyebrow: 'ПРАЦЭДУРНАЯ ІНЖЫНЕРЫЯ',
       lines: [
         'Ніякага Electron і цяжкага Chromium у фоне.',
-        'Натыўны Rust 2024 і прамы рэндэрынг на GPU праз wgpu.',
+        'Натыўны Rust і прамы рэндэрынг на GPU праз wgpu.',
         'AES-256-GCM чаты, апаратныя Passkey і жывы STOMP WebSocket.',
         'Шрыфт Merriweather, 11 сезонных шэйдараў і імгненны водгук.',
       ],
@@ -445,7 +445,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       items: [
         {
           tag: 'GPU UI',
-          title: 'Iced 0.14 + WGSL шэйдары',
+          title: 'Iced + WGSL шэйдары',
           desc: 'Плыўныя 120 FPS анімацыі, матавае шкло, кэшаванне статычных слаёў і разумны 30 FPS idle-рэжым.',
         },
         {
