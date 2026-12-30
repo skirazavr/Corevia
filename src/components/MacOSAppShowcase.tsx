@@ -1,13 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
-  LayoutDashboard,
-  Sparkles,
-  MessageSquare,
-  CheckSquare,
-  Briefcase,
-  Users,
-  Bell,
   Check,
   X,
   Paperclip,
@@ -21,6 +14,15 @@ import {
   Building2,
   HelpCircle,
 } from 'lucide-react';
+import {
+  DashboardIcon,
+  DealsIcon,
+  ClientsIcon,
+  ChatsIcon,
+  TasksIcon,
+  NotificationsIcon,
+  FoxAiIcon,
+} from './CoreviaIcons';
 import { Lang, Translations } from '../i18n/translations';
 
 type TabId = 'dashboard' | 'deals' | 'clients' | 'chats' | 'notifications';
@@ -36,14 +38,14 @@ export function MacOSAppShowcase({ t, lang }: MacOSAppShowcaseProps) {
   const [notifFilter, setNotifFilter] = useState<number>(0);
   const [hoveredNotif, setHoveredNotif] = useState<number | null>(null);
 
-  const mainGroup: Array<{ id: TabId; label: string; icon: typeof LayoutDashboard; badge?: string }> = [
-    { id: 'dashboard', label: t.macosShowcase.tabs.dashboard, icon: LayoutDashboard },
-    { id: 'chats', label: t.macosShowcase.tabs.chats, icon: MessageSquare, badge: '3' },
+  const mainGroup: Array<{ id: TabId; label: string; icon: typeof DashboardIcon; badge?: string }> = [
+    { id: 'dashboard', label: t.macosShowcase.tabs.dashboard, icon: DashboardIcon },
+    { id: 'chats', label: t.macosShowcase.tabs.chats, icon: ChatsIcon, badge: '3' },
   ];
 
-  const crmGroup: Array<{ id: TabId; label: string; icon: typeof LayoutDashboard; badge?: string }> = [
-    { id: 'deals', label: t.macosShowcase.tabs.deals, icon: Briefcase, badge: '9+' },
-    { id: 'clients', label: t.macosShowcase.tabs.clients, icon: Users },
+  const crmGroup: Array<{ id: TabId; label: string; icon: typeof DashboardIcon; badge?: string }> = [
+    { id: 'deals', label: t.macosShowcase.tabs.deals, icon: DealsIcon, badge: '9+' },
+    { id: 'clients', label: t.macosShowcase.tabs.clients, icon: ClientsIcon },
   ];
 
   const groupLabels =
@@ -53,7 +55,7 @@ export function MacOSAppShowcase({ t, lang }: MacOSAppShowcaseProps) {
         ? { main: 'АСНОЎНАЕ', crm: 'ПРОДАЖЫ І CRM', aux: 'СЭРВІС' }
         : { main: 'MAIN', crm: 'SALES & CRM', aux: 'WORKSPACE' };
 
-  const renderNavItem = (tab: { id: TabId; label: string; icon: typeof LayoutDashboard; badge?: string }) => {
+  const renderNavItem = (tab: { id: TabId; label: string; icon: typeof DashboardIcon; badge?: string }) => {
     const Icon = tab.icon;
     const active = activeTab === tab.id;
     return (
@@ -79,7 +81,7 @@ export function MacOSAppShowcase({ t, lang }: MacOSAppShowcaseProps) {
           transition: 'background-color 180ms ease, border-color 180ms ease, color 180ms ease',
         }}
       >
-        <Icon size={15} style={{ color: active ? 'var(--accent)' : 'var(--text-secondary)' }} />
+        <Icon size={16} color={active ? 'var(--accent)' : 'var(--text-secondary)'} />
         <span style={{ flex: 1 }}>{tab.label}</span>
         {tab.badge && (
           <span
@@ -181,7 +183,7 @@ export function MacOSAppShowcase({ t, lang }: MacOSAppShowcaseProps) {
                   fontWeight: 700,
                 }}
               >
-                <Bell size={13} color={activeTab === 'notifications' ? 'var(--accent)' : 'currentColor'} />
+                <NotificationsIcon size={14} color={activeTab === 'notifications' ? 'var(--accent)' : 'currentColor'} />
                 <span
                   style={{
                     padding: '0 5px',
@@ -245,7 +247,7 @@ export function MacOSAppShowcase({ t, lang }: MacOSAppShowcaseProps) {
                       color: 'var(--text-muted)',
                     }}
                   >
-                    <CheckSquare size={15} />
+                    <TasksIcon size={16} color="var(--text-muted)" />
                     <span>{lang === 'ru' ? 'Задачи' : 'Tasks'}</span>
                   </div>
                 </div>
@@ -266,7 +268,7 @@ export function MacOSAppShowcase({ t, lang }: MacOSAppShowcaseProps) {
                   {renderNavItem({
                     id: 'notifications',
                     label: t.macosShowcase.tabs.notifications,
-                    icon: Bell,
+                    icon: NotificationsIcon,
                     badge: '99+',
                   })}
                 </div>
@@ -547,7 +549,7 @@ export function MacOSAppShowcase({ t, lang }: MacOSAppShowcaseProps) {
                         color: 'var(--accent)',
                       }}
                     >
-                      <Sparkles size={15} />
+                      <FoxAiIcon size={18} color="var(--accent)" />
                     </div>
                   </div>
 
@@ -717,7 +719,7 @@ export function MacOSAppShowcase({ t, lang }: MacOSAppShowcaseProps) {
 
                   {[
                     {
-                      icon: Bell,
+                      icon: NotificationsIcon,
                       title: 'Повторная продажа',
                       body: 'Клиент «Cobalt Dynamics s.r.o.» оформил повторный заказ #26.7245',
                       time: '26.12',
@@ -729,7 +731,7 @@ export function MacOSAppShowcase({ t, lang }: MacOSAppShowcaseProps) {
                       time: '26.12',
                     },
                     {
-                      icon: Bell,
+                      icon: NotificationsIcon,
                       title: 'Повторная продажа',
                       body: 'Клиент «Solstice Materials OÜ» оформил повторный заказ #26.7246',
                       time: '26.12',
