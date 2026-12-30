@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#131211" />
+    <title>Corevia — Native GPU-Accelerated CRM for macOS & Windows</title>
+    <meta
+      name="description"
+      content="Corevia Desktop & Corevia Server — native Rust + WGSL GPU-accelerated CRM with encrypted team chats, holographic AI assistant, 11 seasonal themes, and hardware passkeys."
+    />
+    <link rel="icon" type="image/png" href="./icons/app_dark.png" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('corevia-theme');
+          var theme = saved === 'light' || saved === 'dark'
+            ? saved
+            : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
