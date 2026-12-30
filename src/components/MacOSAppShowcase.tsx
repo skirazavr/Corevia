@@ -271,7 +271,7 @@ export function MacOSAppShowcase({ t, lang }: MacOSAppShowcaseProps) {
                   fontWeight: 700,
                 }}
               >
-                D
+                A
               </span>
             </div>
           </div>
@@ -601,12 +601,12 @@ export function MacOSAppShowcase({ t, lang }: MacOSAppShowcaseProps) {
                             fontWeight: 700,
                           }}
                         >
-                          D
+                          A
                         </span>
                         <div style={{ minWidth: 0 }}>
-                          <div style={{ fontSize: 12, fontWeight: 600 }}>daniil</div>
+                          <div style={{ fontSize: 12, fontWeight: 600 }}>alexey</div>
                           <div style={{ fontSize: 10, color: 'var(--text-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                            security-architecture.svg
+                            q4-commercial-offer.pdf
                           </div>
                         </div>
                       </div>
@@ -649,8 +649,8 @@ export function MacOSAppShowcase({ t, lang }: MacOSAppShowcaseProps) {
                       }}
                     >
                       <div>
-                        <div style={{ fontSize: 13, fontWeight: 600 }}>daniil</div>
-                        <div style={{ fontSize: 10.5, color: 'var(--text-muted)' }}>@daniil · Пользователь</div>
+                        <div style={{ fontSize: 13, fontWeight: 600 }}>alexey</div>
+                        <div style={{ fontSize: 10.5, color: 'var(--text-muted)' }}>@alexey · Менеджер</div>
                       </div>
                       <div style={{ display: 'flex', gap: 6 }}>
                         <span className="cv-chip" style={{ fontSize: 10.5, padding: '4px 8px' }}>Сводка ИИ</span>
@@ -687,9 +687,9 @@ export function MacOSAppShowcase({ t, lang }: MacOSAppShowcaseProps) {
                           gap: 8,
                         }}
                       >
-                        <span className="cv-chip active" style={{ fontSize: 9.5, padding: '2px 6px' }}>SVG</span>
-                        <span>security-architecture.svg</span>
-                        <span style={{ color: 'var(--text-muted)', fontSize: 10 }}>5.9 КБ</span>
+                        <span className="cv-chip active" style={{ fontSize: 9.5, padding: '2px 6px' }}>PDF</span>
+                        <span>q4-commercial-offer.pdf</span>
+                        <span style={{ color: 'var(--text-muted)', fontSize: 10 }}>142 КБ</span>
                       </div>
                     </div>
 
@@ -738,10 +738,10 @@ export function MacOSAppShowcase({ t, lang }: MacOSAppShowcaseProps) {
                           fontWeight: 700,
                         }}
                       >
-                        D
+                        A
                       </div>
-                      <div style={{ fontSize: 12.5, fontWeight: 600 }}>daniil</div>
-                      <div style={{ fontSize: 10, color: 'var(--text-muted)' }}>@daniil · Пользователь</div>
+                      <div style={{ fontSize: 12.5, fontWeight: 600 }}>alexey</div>
+                      <div style={{ fontSize: 10, color: 'var(--text-muted)' }}>@alexey · Менеджер</div>
                     </div>
 
                     <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, borderTop: '1px solid var(--border-subtle)', paddingTop: 10 }}>
@@ -759,8 +759,8 @@ export function MacOSAppShowcase({ t, lang }: MacOSAppShowcaseProps) {
                         fontSize: 10.5,
                       }}
                     >
-                      <div style={{ fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis' }}>security-architecture.svg</div>
-                      <div style={{ color: 'var(--text-muted)', fontSize: 9.5 }}>5.9 КБ</div>
+                      <div style={{ fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis' }}>q4-commercial-offer.pdf</div>
+                      <div style={{ color: 'var(--text-muted)', fontSize: 9.5 }}>142 КБ</div>
                     </div>
                   </div>
                 </div>
