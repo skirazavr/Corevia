@@ -22,6 +22,13 @@ import {
   TasksIcon,
   NotificationsIcon,
   FoxAiIcon,
+  LeadsIcon,
+  QuotesIcon,
+  CompaniesIcon,
+  ProductsIcon,
+  PaymentsIcon,
+  DocumentsIcon,
+  ReportsIcon,
 } from './CoreviaIcons';
 import { Lang, Translations } from '../i18n/translations';
 
@@ -37,6 +44,12 @@ export function MacOSAppShowcase({ t, lang }: MacOSAppShowcaseProps) {
   const [chatFilter, setChatFilter] = useState<number>(0);
   const [notifFilter, setNotifFilter] = useState<number>(0);
   const [hoveredNotif, setHoveredNotif] = useState<number | null>(null);
+  const [spotlight, setSpotlight] = useState<{ x: number; y: number; active: boolean }>({
+    x: 0,
+    y: 0,
+    active: false,
+  });
+  const [ripple, setRipple] = useState<{ x: number; y: number; key: number } | null>(null);
 
   const mainGroup: Array<{ id: TabId; label: string; icon: typeof DashboardIcon; badge?: string }> = [
     { id: 'dashboard', label: t.macosShowcase.tabs.dashboard, icon: DashboardIcon },
@@ -126,9 +139,19 @@ export function MacOSAppShowcase({ t, lang }: MacOSAppShowcaseProps) {
           </p>
         </div>
 
-        {/* Exact Corevia Desktop Window Frame (32px title_bar.rs + shell.rs) */}
+        {/* Exact Corevia Desktop Window Frame (32px title_bar.rs + shell.rs + GPU spotlight & ripple) */}
         <div
+          onMouseMove={(e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            setSpotlight({ x: e.clientX - rect.left, y: e.clientY - rect.top, active: true });
+          }}
+          onMouseLeave={() => setSpotlight((s) => ({ ...s, active: false }))}
+          onClick={(e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            setRipple({ x: e.clientX - rect.left, y: e.clientY - rect.top, key: Date.now() });
+          }}
           style={{
+            position: 'relative',
             borderRadius: 14,
             overflow: 'hidden',
             boxShadow: 'var(--shadow-window)',
@@ -136,6 +159,41 @@ export function MacOSAppShowcase({ t, lang }: MacOSAppShowcaseProps) {
             background: 'var(--bg-surface)',
           }}
         >
+          {/* GPU Cursor Spotlight Layer */}
+          <div
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              inset: 0,
+              pointerEvents: 'none',
+              zIndex: 20,
+              opacity: spotlight.active ? 1 : 0,
+              transition: 'opacity 280ms ease',
+              background: `radial-gradient(360px circle at ${spotlight.x}px ${spotlight.y}px, color-mix(in srgb, var(--accent) 13%, transparent), transparent 70%)`,
+            }}
+          />
+
+          {/* GPU Click Ripple Layer */}
+          {ripple && (
+            <motion.span
+              key={ripple.key}
+              aria-hidden="true"
+              initial={{ scale: 0, opacity: 0.45 }}
+              animate={{ scale: 3.4, opacity: 0 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              style={{
+                position: 'absolute',
+                left: ripple.x - 40,
+                top: ripple.y - 40,
+                width: 80,
+                height: 80,
+                borderRadius: '50%',
+                border: '1.5px solid var(--accent)',
+                pointerEvents: 'none',
+                zIndex: 21,
+              }}
+            />
+          )}
           {/* Exact 32px title_bar.rs */}
           <div
             style={{
@@ -232,45 +290,62 @@ export function MacOSAppShowcase({ t, lang }: MacOSAppShowcaseProps) {
             >
               <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                 {/* GROUP_MAIN */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                   <div style={{ fontSize: 10, fontWeight: 700, color: 'var(--text-muted)', padding: '0 10px 4px', letterSpacing: '0.06em' }}>
                     {groupLabels.main}
                   </div>
                   {mainGroup.map(renderNavItem)}
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 10,
-                      padding: '8px 10px',
-                      fontSize: 12.5,
-                      color: 'var(--text-muted)',
-                    }}
-                  >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '7px 10px', fontSize: 12.5, color: 'var(--text-muted)' }}>
+                    <FoxAiIcon size={16} color="var(--text-muted)" />
+                    <span>{lang === 'ru' ? 'Ассистент' : 'Assistant'}</span>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '7px 10px', fontSize: 12.5, color: 'var(--text-muted)' }}>
                     <TasksIcon size={16} color="var(--text-muted)" />
                     <span>{lang === 'ru' ? 'Задачи' : 'Tasks'}</span>
                   </div>
                 </div>
 
                 {/* GROUP_CRM */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                   <div style={{ fontSize: 10, fontWeight: 700, color: 'var(--text-muted)', padding: '0 10px 4px', letterSpacing: '0.06em' }}>
                     {groupLabels.crm}
                   </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '7px 10px', fontSize: 12.5, color: 'var(--text-muted)' }}>
+                    <LeadsIcon size={16} color="var(--text-muted)" />
+                    <span>{lang === 'ru' ? 'Лиды' : 'Leads'}</span>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '7px 10px', fontSize: 12.5, color: 'var(--text-muted)' }}>
+                    <QuotesIcon size={16} color="var(--text-muted)" />
+                    <span>{lang === 'ru' ? 'КП' : 'Quotes'}</span>
+                  </div>
                   {crmGroup.map(renderNavItem)}
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '7px 10px', fontSize: 12.5, color: 'var(--text-muted)' }}>
+                    <CompaniesIcon size={16} color="var(--text-muted)" />
+                    <span>{lang === 'ru' ? 'Компании' : 'Companies'}</span>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '7px 10px', fontSize: 12.5, color: 'var(--text-muted)' }}>
+                    <ProductsIcon size={16} color="var(--text-muted)" />
+                    <span>{lang === 'ru' ? 'Товары' : 'Products'}</span>
+                  </div>
                 </div>
 
-                {/* Notifications */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+                {/* GROUP_FINANCE */}
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                   <div style={{ fontSize: 10, fontWeight: 700, color: 'var(--text-muted)', padding: '0 10px 4px', letterSpacing: '0.06em' }}>
-                    {groupLabels.aux}
+                    {lang === 'ru' ? 'ФИНАНСЫ' : 'FINANCE'}
                   </div>
-                  {renderNavItem({
-                    id: 'notifications',
-                    label: t.macosShowcase.tabs.notifications,
-                    icon: NotificationsIcon,
-                    badge: '99+',
-                  })}
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '7px 10px', fontSize: 12.5, color: 'var(--text-muted)' }}>
+                    <PaymentsIcon size={16} color="var(--text-muted)" />
+                    <span>{lang === 'ru' ? 'Платежи' : 'Payments'}</span>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '7px 10px', fontSize: 12.5, color: 'var(--text-muted)' }}>
+                    <DocumentsIcon size={16} color="var(--text-muted)" />
+                    <span>{lang === 'ru' ? 'Документы' : 'Documents'}</span>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '7px 10px', fontSize: 12.5, color: 'var(--text-muted)' }}>
+                    <ReportsIcon size={16} color="var(--text-muted)" />
+                    <span>{lang === 'ru' ? 'Отчёты' : 'Reports'}</span>
+                  </div>
                 </div>
               </div>
 
