@@ -187,7 +187,7 @@ export function App() {
               <a href="#preview" className="btn-primary">
                 {t.hero.primaryCta} <ArrowRight size={16} />
               </a>
-              <a href="#capabilities" className="btn-secondary">
+              <a href="#security" className="btn-secondary">
                 {t.hero.secondaryCta}
               </a>
             </motion.div>

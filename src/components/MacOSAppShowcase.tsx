@@ -889,7 +889,7 @@ export function MacOSAppShowcase({ t, lang }: MacOSAppShowcaseProps) {
                     <button type="button" className="cv-chip" style={{ padding: '5px 9px' }}>
                       <ArrowLeft size={13} />
                     </button>
-                    <span>1 / 886</span>
+                    <span>1/886</span>
                     <button type="button" className="cv-chip" style={{ padding: '5px 9px' }}>
                       <ArrowRight size={13} />
                     </button>

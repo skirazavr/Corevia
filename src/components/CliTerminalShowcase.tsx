@@ -258,10 +258,10 @@ export function CliTerminalShowcase({ lang }: CliTerminalShowcaseProps) {
 
   const subtitle =
     lang === 'ru'
-      ? 'Полноэкранный терминальный интерфейс сервера с анимированным лисом, мгновенными slash-командами, встроенным ИИ-ассистентом и темами.'
+      ? 'Полноэкранный терминальный интерфейс сервера с мгновенными slash-командами, диагностикой кластера и встроенным ИИ-ассистентом'
       : lang === 'be'
-        ? 'Поўнаэкранны тэрмінальны інтэрфейс сервера з аніміраваным лісам, імгненнымі slash-камандамі, убудаваным ІІ-асістэнтам і тэмамі.'
-        : 'Full-screen server terminal interface featuring the animated fox mascot, instant slash commands, built-in AI assistant, and themes.';
+        ? 'Поўнаэкранны тэрмінальны інтэрфейс сервера з імгненнымі slash-камандамі, дыягностыкай кластара і ўбудаваным ІІ-асістэнтам'
+        : 'Full-screen server terminal interface with instant slash commands, cluster diagnostics, and a built-in AI assistant';
 
   return (
     <section style={{ padding: '20px 0 110px', position: 'relative' }}>
