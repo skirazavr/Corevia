@@ -87,22 +87,22 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       cta: 'Запросить доступ',
     },
     hero: {
-      badge: 'Rust · Iced (wgpu) · WGSL Shaders',
+      badge: 'Нативный GPU-движок · Шифрование E2EE · 11 сезонных тем',
       titleLine1: 'Нативная CRM без браузера,',
       titleLine2: 'созданная на скорости GPU.',
       subtitle:
-        'Corevia Desktop и Corevia Server объединяют сделки, зашифрованные командные чаты, голографического ИИ-ассистента и 11 сезонных WGSL-тем в одном нативном приложении для macOS и Windows.',
+        'Corevia Desktop и Corevia Server объединяют сделки, зашифрованные командные чаты, голографического ИИ-ассистента и 11 сезонных тем в одном нативном приложении для macOS и Windows.',
       primaryCta: 'Посмотреть интерфейс',
-      secondaryCta: 'Смотреть архитектуру',
-      platforms: 'macOS (Apple Silicon & Intel) · Windows · Zero Electron',
+      secondaryCta: 'Смотреть возможности',
+      platforms: 'macOS (Apple Silicon & Intel) · Windows · Нативное приложение',
     },
     scrollManifesto: {
-      eyebrow: 'ПРОЦЕДУРНАЯ ИНЖЕНЕРИЯ',
+      eyebrow: 'НОВОЕ ПОКОЛЕНИЕ CRM',
       lines: [
-        'Никакого Electron и тяжёлого Chromium в фоне.',
-        'Нативный Rust и прямой рендеринг на GPU через wgpu.',
-        'AES-256-GCM чаты, аппаратные Passkey и живой STOMP WebSocket.',
-        'Один шрифт Merriweather, 11 сезонных шейдеров и мгновенный отклик.',
+        'Никаких тяжёлых браузерных оболочек в фоне.',
+        'Нативный код и прямой рендеринг на видеокарте.',
+        'Зашифрованные чаты, аппаратные Passkey и мгновенная синхронизация.',
+        'Фирменная типографика Merriweather, 11 сезонных тем и моментальный отклик.',
       ],
     },
     macosShowcase: {
@@ -129,18 +129,18 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       items: [
         {
           tag: 'GPU UI',
-          title: 'Iced + WGSL шейдеры',
-          desc: 'Плавные 120 FPS анимации, матовое стекло, кэширование статических слоёв и умный 30 FPS idle-режим для экономии батареи.',
+          title: 'Аппаратная графика 120 FPS',
+          desc: 'Плавные анимации, матовое стекло, кэширование статических слоёв и умный энергосберегающий режим для работы от батареи.',
         },
         {
           tag: 'AI Fox',
           title: 'Голографический ИИ-ассистент',
-          desc: 'Потоковый SSE-чат с Markdown-таблицами, кликабельными ссылками на сделки и поддержкой OpenAI, Anthropic, Gemini, Ollama и DeepSeek.',
+          desc: 'Потоковый чат с таблицами, кликабельными ссылками на сделки и поддержкой облачных и локальных моделей ИИ.',
         },
         {
           tag: 'E2EE',
-          title: 'AES-256-GCM командные чаты',
-          desc: 'Личные и групповые комнаты с шифрованием вложений, быстрыми реакциями, закрепами и индикаторами печати в реальном времени.',
+          title: 'Зашифрованные командные чаты',
+          desc: 'Личные и групповые комнаты со сквозным шифрованием вложений, быстрыми реакциями, закрепами и индикаторами печати.',
         },
         {
           tag: 'CRM Core',
@@ -149,7 +149,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         },
         {
           tag: 'Live Sync',
-          title: 'STOMP WebSocket в реальном времени',
+          title: 'Синхронизация в реальном времени',
           desc: 'Открытые страницы обновляются автоматически, как только коллеги меняют статус сделки, присылают оплату или комментарий.',
         },
         {
@@ -196,7 +196,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
           features: [
             'Corevia Desktop (macOS & Windows)',
             'Сделки, КП, Клиенты 360° и Задачи',
-            'AES-256-GCM чаты и Live WebSocket',
+            'Зашифрованные чаты и Live-синхронизация',
             '11 сезонных тем и 3 языка',
           ],
           cta: 'Выбрать Team',
@@ -211,7 +211,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
             'Всё из тарифа Team',
             'Голографический ИИ (OpenAI / Gemini / Ollama)',
             'AI Oversight и аудит рисков безопасности',
-            'Passkey, TLS Pinning и бэкапы PostgreSQL',
+            'Passkey, TLS Pinning и автобэкапы базы',
           ],
           cta: 'Запросить Business',
         },
@@ -245,22 +245,22 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       cta: 'Request Access',
     },
     hero: {
-      badge: 'Rust · Iced (wgpu) · WGSL Shaders',
+      badge: 'Native GPU Engine · E2EE Security · 11 Seasonal Themes',
       titleLine1: 'Native CRM without a browser,',
       titleLine2: 'crafted at GPU speed.',
       subtitle:
-        'Corevia Desktop and Corevia Server unite deals, encrypted team chats, a holographic AI assistant, and 11 seasonal WGSL themes in one native app for macOS and Windows.',
+        'Corevia Desktop and Corevia Server unite deals, encrypted team chats, a holographic AI assistant, and 11 seasonal themes in one native app for macOS and Windows.',
       primaryCta: 'Explore Interface',
-      secondaryCta: 'View Architecture',
-      platforms: 'macOS (Apple Silicon & Intel) · Windows · Zero Electron',
+      secondaryCta: 'View Capabilities',
+      platforms: 'macOS (Apple Silicon & Intel) · Windows · Native App',
     },
     scrollManifesto: {
-      eyebrow: 'PROCEDURAL ENGINEERING',
+      eyebrow: 'NEXT-GEN CRM',
       lines: [
-        'Zero Electron. Zero bloated Chromium running in the background.',
-        'Pure Rust with direct GPU rendering powered by wgpu.',
-        'AES-256-GCM team chats, hardware Passkeys, and live STOMP WebSockets.',
-        'Merriweather typography, 11 seasonal shaders, and instant response.',
+        'Zero heavy browser wrappers running in the background.',
+        'Native performance with direct GPU-accelerated rendering.',
+        'Encrypted team chats, hardware Passkeys, and instant live sync.',
+        'Merriweather typography, 11 seasonal themes, and zero latency.',
       ],
     },
     macosShowcase: {
@@ -287,18 +287,18 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       items: [
         {
           tag: 'GPU UI',
-          title: 'Iced + WGSL Shaders',
-          desc: 'Silky 120 FPS transitions, frosted glass surfaces, cached static canvases, and smart 30 FPS idle throttling.',
+          title: '120 FPS Hardware Graphics',
+          desc: 'Silky transitions, frosted glass surfaces, cached static layers, and smart power-saving idle mode.',
         },
         {
           tag: 'AI Fox',
           title: 'Holographic AI Assistant',
-          desc: 'Streaming SSE chat with Markdown tables, clickable CRM links, and OpenAI, Anthropic, Gemini, Ollama, and DeepSeek support.',
+          desc: 'Streaming chat with structured tables, clickable deal links, and support for cloud and local AI models.',
         },
         {
           tag: 'E2EE',
-          title: 'AES-256-GCM Team Chats',
-          desc: 'Direct and group rooms with encrypted attachments, floating quick reactions, pins, and real-time typing indicators.',
+          title: 'Encrypted Team Chats',
+          desc: 'Direct and group rooms with end-to-end encrypted attachments, floating quick reactions, pins, and typing indicators.',
         },
         {
           tag: 'CRM Core',
@@ -307,7 +307,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         },
         {
           tag: 'Live Sync',
-          title: 'Real-Time STOMP WebSocket',
+          title: 'Real-Time Live Sync',
           desc: 'Open views refresh automatically the moment teammates update a deal stage, record a payment, or post a note.',
         },
         {
@@ -354,7 +354,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
           features: [
             'Corevia Desktop (macOS & Windows)',
             'Deals, Quotes, Client 360° & Tasks',
-            'AES-256-GCM Chats & Live WebSocket',
+            'Encrypted Chats & Real-Time Sync',
             '11 Seasonal Themes & 3 Languages',
           ],
           cta: 'Choose Team',
@@ -369,7 +369,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
             'Everything in Team',
             'Holographic AI (OpenAI / Gemini / Ollama)',
             'AI Oversight & Security Risk Flags',
-            'Passkey, TLS Pinning & PostgreSQL Backups',
+            'Passkey, TLS Pinning & Automated Backups',
           ],
           cta: 'Request Business',
         },
@@ -403,22 +403,22 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       cta: 'Запытаць доступ',
     },
     hero: {
-      badge: 'Rust · Iced (wgpu) · WGSL Shaders',
+      badge: 'Натыўны GPU-рухавік · Шыфраванне E2EE · 11 сезонных тэм',
       titleLine1: 'Натыўная CRM без браўзера,',
       titleLine2: 'створаная на хуткасці GPU.',
       subtitle:
-        'Corevia Desktop і Corevia Server аб’ядноўваюць здзелкі, зашыфраваныя камандныя чаты, галаграфічнага ІІ-асістэнта і 11 сезонных WGSL-тэм у адным натыўным дадатку для macOS і Windows.',
+        'Corevia Desktop і Corevia Server аб’ядноўваюць здзелкі, зашыфраваныя камандныя чаты, галаграфічнага ІІ-асістэнта і 11 сезонных тэм у адным натыўным дадатку для macOS і Windows.',
       primaryCta: 'Паглядзець інтэрфейс',
-      secondaryCta: 'Глядзець архітэктуру',
-      platforms: 'macOS (Apple Silicon & Intel) · Windows · Zero Electron',
+      secondaryCta: 'Глядзець магчымасці',
+      platforms: 'macOS (Apple Silicon & Intel) · Windows · Натыўны дадатак',
     },
     scrollManifesto: {
-      eyebrow: 'ПРАЦЭДУРНАЯ ІНЖЫНЕРЫЯ',
+      eyebrow: 'НОВАЕ ПАКАЛЕННЕ CRM',
       lines: [
-        'Ніякага Electron і цяжкага Chromium у фоне.',
-        'Натыўны Rust і прамы рэндэрынг на GPU праз wgpu.',
-        'AES-256-GCM чаты, апаратныя Passkey і жывы STOMP WebSocket.',
-        'Шрыфт Merriweather, 11 сезонных шэйдараў і імгненны водгук.',
+        'Ніякіх цяжкіх браўзерных абалонак у фоне.',
+        'Натыўны код і прамы рэндэрынг на відэакарце.',
+        'Зашыфраваныя чаты, апаратныя Passkey і імгненная сінхранізацыя.',
+        'Шрыфт Merriweather, 11 сезонных тэм і імгненны водгук.',
       ],
     },
     macosShowcase: {
@@ -445,18 +445,18 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       items: [
         {
           tag: 'GPU UI',
-          title: 'Iced + WGSL шэйдары',
-          desc: 'Плыўныя 120 FPS анімацыі, матавае шкло, кэшаванне статычных слаёў і разумны 30 FPS idle-рэжым.',
+          title: 'Апаратная графіка 120 FPS',
+          desc: 'Плыўныя анімацыі, матавае шкло, кэшаванне статычных слаёў і разумны энергазберагальны рэжым.',
         },
         {
           tag: 'AI Fox',
           title: 'Галаграфічны ІІ-асістэнт',
-          desc: 'Патокавы SSE-чат з Markdown-табліцамі, клікабельнымі спасылкамі на здзелкі і падтрымкай OpenAI, Anthropic, Gemini, Ollama і DeepSeek.',
+          desc: 'Патокавы чат з табліцамі, клікабельнымі спасылкамі на здзелкі і падтрымкай воблачных і лакальных мадэляў ІІ.',
         },
         {
           tag: 'E2EE',
-          title: 'AES-256-GCM камандныя чаты',
-          desc: 'Асабістыя і групавыя пакоі з шыфраваннем укладанняў, хуткімі рэакцыямі і індыкатарамі друку ў рэальным часе.',
+          title: 'Зашыфраваныя камандныя чаты',
+          desc: 'Асабістыя і групавыя пакоі са скразным шыфраваннем укладанняў, хуткімі рэакцыямі і індыкатарамі друку.',
         },
         {
           tag: 'CRM Core',
@@ -465,7 +465,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         },
         {
           tag: 'Live Sync',
-          title: 'STOMP WebSocket у рэальным часе',
+          title: 'Сінхранізацыя ў рэальным часе',
           desc: 'Адкрытыя старонкі абнаўляюцца аўтаматычна, як толькі калегі мяняюць статус здзелкі або дадаюць каментарый.',
         },
         {
@@ -512,7 +512,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
           features: [
             'Corevia Desktop (macOS & Windows)',
             'Здзелкі, КП, Кліенты 360° і Задачы',
-            'AES-256-GCM чаты і Live WebSocket',
+            'Зашыфраваныя чаты і Live-сінхранізацыя',
             '11 сезонных тэм і 3 мовы',
           ],
           cta: 'Выбраць Team',
@@ -527,7 +527,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
             'Усё з тарыфу Team',
             'Галаграфічны ІІ (OpenAI / Gemini / Ollama)',
             'AI Oversight і аўдыт рызык бяспекі',
-            'Passkey, TLS Pinning і бэкапы PostgreSQL',
+            'Passkey, TLS Pinning і аўтабэкапы базы',
           ],
           cta: 'Запытаць Business',
         },

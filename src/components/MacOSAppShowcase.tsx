@@ -166,7 +166,7 @@ export function MacOSAppShowcase({
               }}
             >
               <Lock size={12} color="var(--success)" />
-              <span style={{ fontFamily: 'var(--font-mono)' }}>wgpu · 120fps</span>
+              <span style={{ fontFamily: 'var(--font-mono)' }}>GPU · 120fps</span>
             </div>
           </div>
 
@@ -290,7 +290,7 @@ export function MacOSAppShowcase({
                 </div>
                 <div style={{ fontSize: 12, lineHeight: 1.25 }}>
                   <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>14 {t.macosShowcase.onlineLabel}</div>
-                  <div style={{ fontSize: 10, color: 'var(--text-muted)' }}>STOMP WS · TLS</div>
+                  <div style={{ fontSize: 10, color: 'var(--text-muted)' }}>Live Sync · TLS</div>
                 </div>
               </div>
             </aside>
@@ -427,10 +427,10 @@ export function MacOSAppShowcase({
                       >
                         <div style={{ fontSize: 14, fontWeight: 600 }}>
                           {lang === 'ru'
-                            ? 'Сезонная тема (WGSL)'
+                            ? 'Сезонная тема'
                             : lang === 'be'
-                              ? 'Сезонная тэма (WGSL)'
-                              : 'Seasonal Theme (WGSL)'}
+                              ? 'Сезонная тэма'
+                              : 'Seasonal Theme'}
                         </div>
 
                         {/* SlidingSegmentTray */}
