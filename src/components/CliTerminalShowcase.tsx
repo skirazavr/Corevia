@@ -1,52 +1,183 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Terminal, Play, RotateCcw } from 'lucide-react';
 import { Lang } from '../i18n/translations';
+
+type CliThemeMode = 'default' | 'winter';
+type FoxMood = 'idle' | 'typing' | 'busy';
+
+const BASE_HEAD_AND_TORSO = [
+  '..........................',
+  '...DD............DD.......',
+  '...DID..........DID.......',
+  '...DIID........DIID.......',
+  '...DIIDOOOOOOOODIID.......',
+  '...DOOOOOOOOOOOOOOD.......',
+  '..OOOOOOOOOOOOOOOOOO......',
+  '..OOOOOOOOOOOOOOOOOO......',
+  '..OOKKOOOOOOOOOOKKOO......',
+  '..OOKWOOOOOOOOOOKWOO......',
+  '..OOOOOOOOOOOOOOOOOO......',
+  '..OCCOOOOOOOOOOOOCCO......',
+  '..OCCCCCCOKKOCCCCCCO......',
+  '...OCCCCCCCCCCCCCCO.......',
+  '....DOCCCCCCCCCCOD........',
+  '.....LLLLLLLLLLLL.........',
+  '....OOOOLLTTLLOOOO........',
+  '....OOOOCCCCCCOOOO........',
+  '....OOOOCCCCCCOOOO........',
+  '....DOOOCCCCCCOOOD........',
+  '....DDDD......DDDD........',
+  '....EEEE......EEEE........',
+];
+
+const TAIL_POSES: Array<Array<[number, number, string]>> = [
+  [
+    [12, 22, 'C'],
+    [13, 21, 'D'], [13, 22, 'C'],
+    [14, 21, 'D'], [14, 22, 'D'],
+    [15, 20, 'D'], [15, 21, 'D'], [15, 22, 'D'],
+    [16, 18, 'D'], [16, 19, 'D'], [16, 20, 'D'], [16, 21, 'D'],
+    [17, 18, 'D'], [17, 19, 'D'],
+  ],
+  [
+    [11, 23, 'C'],
+    [12, 22, 'D'], [12, 23, 'C'],
+    [13, 22, 'D'], [13, 23, 'D'],
+    [14, 21, 'D'], [14, 22, 'D'], [14, 23, 'D'],
+    [15, 19, 'D'], [15, 20, 'D'], [15, 21, 'D'], [15, 22, 'D'],
+    [16, 18, 'D'], [16, 19, 'D'], [16, 20, 'D'],
+  ],
+  [
+    [10, 24, 'C'],
+    [11, 23, 'C'], [11, 24, 'C'],
+    [12, 23, 'D'], [12, 24, 'D'],
+    [13, 22, 'D'], [13, 23, 'D'], [13, 24, 'D'],
+    [14, 20, 'D'], [14, 21, 'D'], [14, 22, 'D'], [14, 23, 'D'],
+    [15, 18, 'D'], [15, 19, 'D'], [15, 20, 'D'], [15, 21, 'D'],
+    [16, 18, 'D'], [16, 19, 'D'],
+  ],
+];
+
+const SNOW_ANCHORS: Array<[number, number]> = [
+  [1, 8], [0, 14], [2, 21], [3, 0], [5, 24], [7, 1], [9, 24], [11, 0],
+  [14, 1], [16, 24], [18, 0], [19, 23],
+];
+
+function pixelColor(ch: string, cliTheme: CliThemeMode): string | null {
+  switch (ch) {
+    case 'O': return '#D97757';
+    case 'D': return '#B85A3D';
+    case 'E': return '#8D412B';
+    case 'C': return '#F6EEE6';
+    case 'I': return '#F2D3C4';
+    case 'K': return '#26201E';
+    case 'W': return '#FFFFFF';
+    case 'L': return cliTheme === 'winter' ? '#C0392B' : '#3A3230';
+    case 'T': return cliTheme === 'winter' ? '#FFFFFF' : '#EAB676';
+    case 'S': return '#BFE3FF';
+    case 'G': return '#F6DC94';
+    default: return null;
+  }
+}
+
+function buildFoxCells(frame: number, mood: FoxMood, cliTheme: CliThemeMode) {
+  const grid = BASE_HEAD_AND_TORSO.map((row) => row.split(''));
+
+  // Tail sway speed depends on mood
+  const speed = mood === 'typing' || mood === 'busy' ? 1 : 3;
+  const poseIdx = [0, 1, 2, 1][Math.floor(frame / speed) % 4];
+  for (const [r, c, ch] of TAIL_POSES[poseIdx]) {
+    if (grid[r] && grid[r][c] === '.') {
+      grid[r][c] = ch;
+    }
+  }
+
+  // Periodic natural blink
+  const blink = frame % 28 === 0;
+  if (blink) {
+    grid[8][4] = 'O'; grid[8][5] = 'O'; grid[8][14] = 'O'; grid[8][15] = 'O';
+    grid[9][4] = 'D'; grid[9][5] = 'D'; grid[9][14] = 'D'; grid[9][15] = 'D';
+  }
+
+  // Winter snow or warm sparkles
+  if (cliTheme === 'winter') {
+    for (let i = 0; i < SNOW_ANCHORS.length; i++) {
+      const [baseR, c] = SNOW_ANCHORS[i];
+      const r = (baseR + Math.floor(frame / 2) + i) % 22;
+      if (grid[r][c] === '.') grid[r][c] = 'S';
+    }
+  } else {
+    const sparkles: Array<[number, number]> = [[2, 22], [6, 24], [1, 12]];
+    const activeSparkle = sparkles[Math.floor(frame / 5) % sparkles.length];
+    if (grid[activeSparkle[0]][activeSparkle[1]] === '.') {
+      grid[activeSparkle[0]][activeSparkle[1]] = 'G';
+    }
+  }
+
+  const lines: Array<Array<{ char: string; fg?: string; bg?: string }>> = [];
+  for (let y = 0; y < 22; y += 2) {
+    const row: Array<{ char: string; fg?: string; bg?: string }> = [];
+    for (let x = 0; x < 26; x++) {
+      const top = pixelColor(grid[y][x], cliTheme);
+      const bottom = pixelColor(grid[y + 1][x], cliTheme);
+      if (!top && !bottom) {
+        row.push({ char: ' ' });
+      } else if (top && !bottom) {
+        row.push({ char: '▀', fg: top });
+      } else if (!top && bottom) {
+        row.push({ char: '▄', fg: bottom });
+      } else {
+        row.push({ char: '▀', fg: top!, bg: bottom! });
+      }
+    }
+    lines.push(row);
+  }
+  return lines;
+}
 
 interface CliScenario {
   id: string;
   label: string;
   command: string;
-  lines: Array<{ text: string; tone?: 'muted' | 'success' | 'accent' | 'info' }>;
+  targetTheme?: CliThemeMode;
+  lines: Array<{ prefix?: string; text: string; tone?: 'muted' | 'success' | 'accent' | 'info' }>;
 }
 
 const SCENARIOS: CliScenario[] = [
   {
-    id: 'dist',
-    label: 'corevia bundle',
-    command: 'corevia bundle --verify-assets',
+    id: 'status',
+    label: '/status',
+    command: '/status',
+    targetTheme: 'default',
     lines: [
-      { text: '   Building Corevia Desktop (native GPU binary)', tone: 'muted' },
-      { text: '   Packing i18n.cdf   [EN, RU, BE]      -> sha256:9f4c...e81a', tone: 'info' },
-      { text: '   Packing assets.cdf [Merriweather]    -> sha256:4b12...09d2', tone: 'info' },
-      { text: '   Packing theme.cdf  [11 Seasons]      -> sha256:7c88...a31f', tone: 'info' },
-      { text: '   Verified constant-time provenance hash (OK)', tone: 'success' },
-      { text: '✓  Ready: Corevia.app (14.8 MB, instant launch)', tone: 'accent' },
+      { prefix: '◆ ', text: 'Corevia Server  ·  Cluster Healthy', tone: 'accent' },
+      { prefix: '✓ ', text: 'Active sessions: 14 desktop · 0.4ms avg latency', tone: 'success' },
+      { prefix: '• ', text: 'Encrypted chat rooms: 38 active (E2EE)', tone: 'muted' },
+      { prefix: '• ', text: 'AI Oversight: 0 security flags · all providers ready', tone: 'muted' },
     ],
   },
   {
-    id: 'server',
-    label: 'corevia-server',
-    command: 'corevia-server status --cluster',
+    id: 'ai',
+    label: '/ai summary',
+    command: '/ai summary --today',
+    targetTheme: 'default',
     lines: [
-      { text: '●  Corevia Server — Realtime Cluster Active', tone: 'accent' },
-      { text: '   TLS Pinning     : active (SHA-256 verified)', tone: 'info' },
-      { text: '   Active Sessions : 14 macOS · 9 Windows (0.4ms avg RTT)', tone: 'muted' },
-      { text: '   Encrypted Rooms : 38 rooms (E2EE active)', tone: 'muted' },
-      { text: '   AI Oversight    : 0 security flags · models ready', tone: 'success' },
-      { text: '✓  All health checks passed (uptime 48d 12h)', tone: 'success' },
+      { prefix: '◆ ', text: 'Corevia CLI Assistant  ·  Daily Digest', tone: 'accent' },
+      { prefix: '• ', text: 'Closed deals today: 6 ($48,200 total)', tone: 'info' },
+      { prefix: '• ', text: 'Pending quotes awaiting signature: 4', tone: 'muted' },
+      { prefix: '✓ ', text: 'No overdue receivables requiring escalation', tone: 'success' },
     ],
   },
   {
-    id: 'passkey',
-    label: 'passkey verify',
-    command: 'corevia security verify --hardware-passkey',
+    id: 'winter',
+    label: '/theme winter',
+    command: '/theme winter',
+    targetTheme: 'winter',
     lines: [
-      { text: '→  Probing platform authenticator (Touch ID / Secure Enclave)...', tone: 'muted' },
-      { text: '   Keychain Vault  : locked to com.corevia.desktop', tone: 'info' },
-      { text: '   Passkey Policy  : local platform-only', tone: 'info' },
-      { text: '   Secret Memory   : auto-wipe enabled', tone: 'muted' },
-      { text: '✓  Hardware Passkey verified in 19ms', tone: 'success' },
+      { prefix: '◆ ', text: 'CLI Theme  ·  winter', tone: 'accent' },
+      { prefix: '✓ ', text: 'Switched interactive TUI palette to winter', tone: 'success' },
+      { prefix: '• ', text: 'Mascot scarf & ambient snow enabled', tone: 'info' },
     ],
   },
 ];
@@ -59,18 +190,34 @@ export function CliTerminalShowcase({ lang }: CliTerminalShowcaseProps) {
   const [scenarioIdx, setScenarioIdx] = useState(0);
   const [typedChars, setTypedChars] = useState(0);
   const [visibleLines, setVisibleLines] = useState(0);
+  const [frame, setFrame] = useState(0);
+  const [cliTheme, setCliTheme] = useState<CliThemeMode>('default');
   const [runKey, setRunKey] = useState(0);
 
   const scenario = SCENARIOS[scenarioIdx];
+  const mood: FoxMood =
+    typedChars < scenario.command.length
+      ? 'typing'
+      : visibleLines < scenario.lines.length
+        ? 'busy'
+        : 'idle';
+
+  useEffect(() => {
+    const id = window.setInterval(() => setFrame((f) => f + 1), 160);
+    return () => window.clearInterval(id);
+  }, []);
 
   useEffect(() => {
     setTypedChars(0);
     setVisibleLines(0);
+    if (scenario.targetTheme) {
+      setCliTheme(scenario.targetTheme);
+    }
 
     let charTimer: number | undefined;
     let lineTimer: number | undefined;
-
     let currentChar = 0;
+
     charTimer = window.setInterval(() => {
       currentChar += 1;
       setTypedChars(currentChar);
@@ -83,29 +230,38 @@ export function CliTerminalShowcase({ lang }: CliTerminalShowcaseProps) {
           if (currentLine >= scenario.lines.length) {
             window.clearInterval(lineTimer);
           }
-        }, 210);
+        }, 220);
       }
-    }, 32);
+    }, 45);
 
     return () => {
       window.clearInterval(charTimer);
       window.clearInterval(lineTimer);
     };
-  }, [scenarioIdx, runKey, scenario.command.length, scenario.lines.length]);
+  }, [scenarioIdx, runKey, scenario.command.length, scenario.lines.length, scenario.targetTheme]);
+
+  const foxLines = useMemo(() => buildFoxCells(frame, mood, cliTheme), [frame, mood, cliTheme]);
+
+  const ruleGradient =
+    cliTheme === 'winter'
+      ? 'linear-gradient(90deg, #F0F8FF, #BFE3FF, #7CC4FF, #5B9BF0, #A7B7FF)'
+      : 'linear-gradient(90deg, #7CA11E, #3FA34D, #1FA2A2, #3B82D6, #8B5CC8)';
+
+  const accentHex = cliTheme === 'winter' ? '#7CC4FF' : '#FF875F';
 
   const title =
     lang === 'ru'
-      ? 'Анимированный CLI и проверенная сборка .cdf'
+      ? 'Интерактивный Corevia CLI'
       : lang === 'be'
-        ? 'Аніміраваны CLI і правераная зборка .cdf'
-        : 'Animated CLI & Verified .cdf Packaging';
+        ? 'Інтэрактыўны Corevia CLI'
+        : 'Interactive Corevia CLI';
 
   const subtitle =
     lang === 'ru'
-      ? 'Мгновенная сборка нативных бинарников, диагностика Corevia Server и проверка аппаратного Passkey прямо из терминала.'
+      ? 'Полноэкранный терминальный интерфейс сервера с анимированным лисом, мгновенными slash-командами, встроенным ИИ-ассистентом и темами.'
       : lang === 'be'
-        ? 'Імгненная зборка натыўных бінарнікаў, дыягностыка Corevia Server і праверка апаратнага Passkey прама з тэрмінала.'
-        : 'Instant native bundling, Corevia Server diagnostics, and hardware Passkey verification straight from the terminal.';
+        ? 'Поўнаэкранны тэрмінальны інтэрфейс сервера з аніміраваным лісам, імгненнымі slash-камандамі, убудаваным ІІ-асістэнтам і тэмамі.'
+        : 'Full-screen server terminal interface featuring the animated fox mascot, instant slash commands, built-in AI assistant, and themes.';
 
   return (
     <section style={{ padding: '20px 0 110px', position: 'relative' }}>
@@ -113,7 +269,7 @@ export function CliTerminalShowcase({ lang }: CliTerminalShowcaseProps) {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
             gap: 36,
             alignItems: 'center',
           }}
@@ -138,7 +294,6 @@ export function CliTerminalShowcase({ lang }: CliTerminalShowcaseProps) {
               {subtitle}
             </p>
 
-            {/* Scenario Switcher */}
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
               {SCENARIOS.map((sc, idx) => {
                 const active = idx === scenarioIdx;
@@ -193,87 +348,140 @@ export function CliTerminalShowcase({ lang }: CliTerminalShowcaseProps) {
             </div>
           </div>
 
-          {/* Right Animated macOS Terminal */}
+          {/* Right Exact Corevia CLI TUI Window */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6 }}
             style={{
-              borderRadius: 18,
+              borderRadius: 16,
               overflow: 'hidden',
-              background: '#131110',
-              color: '#f2eee9',
+              background: '#111010',
+              color: '#ece8e4',
               border: '1px solid var(--border-medium)',
               boxShadow: 'var(--shadow-window)',
               fontFamily: 'var(--font-mono)',
             }}
           >
-            {/* Terminal Titlebar */}
+            {/* Titlebar */}
             <div
               style={{
-                height: 38,
+                height: 34,
                 padding: '0 14px',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                background: '#1c1917',
+                background: '#1c1a19',
                 borderBottom: '1px solid rgba(255,255,255,0.07)',
-                fontSize: 11,
-                color: '#9c9289',
+                fontSize: 11.5,
+                color: '#8f8882',
               }}
             >
               <div style={{ display: 'flex', gap: 7 }}>
-                <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#ff5f57' }} />
-                <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#febc2e' }} />
-                <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#28c840' }} />
+                <span style={{ width: 11, height: 11, borderRadius: '50%', background: '#ff5f57' }} />
+                <span style={{ width: 11, height: 11, borderRadius: '50%', background: '#febc2e' }} />
+                <span style={{ width: 11, height: 11, borderRadius: '50%', background: '#28c840' }} />
               </div>
-              <span>zsh — corevia@macbook-pro</span>
+              <span>Corevia CLI — zsh</span>
               <span style={{ width: 42 }} />
             </div>
 
-            {/* Terminal Body */}
-            <div style={{ padding: '18px 20px', minHeight: 250, fontSize: 12.5, lineHeight: 1.75 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
-                <span style={{ color: 'var(--accent)', fontWeight: 700 }}>❯</span>
-                <span>{scenario.command.slice(0, typedChars)}</span>
-                {typedChars < scenario.command.length && (
-                  <motion.span
-                    animate={{ opacity: [1, 0, 1] }}
-                    transition={{ duration: 0.7, repeat: Infinity }}
-                    style={{
-                      display: 'inline-block',
-                      width: 7,
-                      height: 15,
-                      background: 'var(--accent)',
-                    }}
-                  />
-                )}
+            {/* TUI Body */}
+            <div style={{ padding: '16px 18px 14px', fontSize: 12, lineHeight: 1.25 }}>
+              {/* Welcome Header: Animated Half-Block Fox + "Corevia CLI" */}
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: 14, marginBottom: 14 }}>
+                <pre
+                  style={{
+                    margin: 0,
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: 9.5,
+                    lineHeight: 1.05,
+                    letterSpacing: 0,
+                    userSelect: 'none',
+                  }}
+                >
+                  {foxLines.map((row, rIdx) => (
+                    <div key={rIdx}>
+                      {row.map((cell, cIdx) => (
+                        <span
+                          key={cIdx}
+                          style={{
+                            color: cell.fg,
+                            backgroundColor: cell.bg,
+                          }}
+                        >
+                          {cell.char}
+                        </span>
+                      ))}
+                    </div>
+                  ))}
+                </pre>
+
+                <div style={{ paddingTop: 10 }}>
+                  <div style={{ color: accentHex, fontWeight: 700, fontSize: 14 }}>
+                    Corevia CLI
+                  </div>
+                  <div style={{ color: '#808080', fontSize: 11, marginTop: 4 }}>
+                    interactive server console
+                  </div>
+                </div>
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+              {/* Command Output Area */}
+              <div style={{ minHeight: 96, display: 'flex', flexDirection: 'column', gap: 5, marginBottom: 14 }}>
                 {scenario.lines.slice(0, visibleLines).map((line, i) => {
-                  const color =
+                  const prefixColor =
                     line.tone === 'success'
-                      ? '#46a88e'
+                      ? '#87d787'
                       : line.tone === 'accent'
-                        ? 'var(--accent)'
+                        ? accentHex
                         : line.tone === 'info'
-                          ? '#7dd3fc'
-                          : '#a89f96';
+                          ? '#87d7ff'
+                          : '#808080';
                   return (
                     <motion.div
                       key={`${scenario.id}-${i}`}
-                      initial={{ opacity: 0, x: -6 }}
+                      initial={{ opacity: 0, x: -4 }}
                       animate={{ opacity: 1, x: 0 }}
-                      transition={{ duration: 0.22 }}
-                      style={{ color, whiteSpace: 'pre-wrap' }}
+                      transition={{ duration: 0.18 }}
+                      style={{ lineHeight: 1.45, color: line.tone === 'muted' ? '#a09a94' : '#ece8e4' }}
                     >
-                      {line.text}
+                      {line.prefix && (
+                        <span style={{ color: prefixColor, fontWeight: 700 }}>{line.prefix}</span>
+                      )}
+                      <span>{line.text}</span>
                     </motion.div>
                   );
                 })}
               </div>
+
+              {/* Top Gradient Rule with Hint */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
+                <div style={{ flex: 1, height: 2, borderRadius: 2, background: ruleGradient }} />
+                <span style={{ fontSize: 10.5, color: '#808080', whiteSpace: 'nowrap' }}>
+                  /help · /theme · Tab to complete
+                </span>
+              </div>
+
+              {/* Input Prompt */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '2px 0' }}>
+                <span style={{ color: accentHex, fontWeight: 700 }}>❯</span>
+                <span>{scenario.command.slice(0, typedChars)}</span>
+                <motion.span
+                  animate={{ opacity: [1, 0, 1] }}
+                  transition={{ duration: 0.75, repeat: Infinity }}
+                  style={{
+                    display: 'inline-block',
+                    width: 7,
+                    height: 14,
+                    background: accentHex,
+                  }}
+                />
+              </div>
+
+              {/* Bottom Gradient Rule */}
+              <div style={{ height: 2, borderRadius: 2, background: ruleGradient, marginTop: 6 }} />
             </div>
           </motion.div>
         </div>

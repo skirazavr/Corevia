@@ -87,11 +87,11 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       cta: 'Запросить доступ',
     },
     hero: {
-      badge: 'Нативный GPU-движок · Шифрование E2EE · 11 сезонных тем',
+      badge: 'Нативный GPU-движок · Шифрование E2EE · ИИ-ассистент',
       titleLine1: 'Нативная CRM без браузера,',
       titleLine2: 'созданная на скорости GPU.',
       subtitle:
-        'Corevia Desktop и Corevia Server объединяют сделки, зашифрованные командные чаты, голографического ИИ-ассистента и 11 сезонных тем в одном нативном приложении для macOS и Windows.',
+        'Corevia Desktop и Corevia Server объединяют сделки, коммерческие предложения, зашифрованные командные чаты и ИИ-ассистента в одном быстром приложении.',
       primaryCta: 'Посмотреть интерфейс',
       secondaryCta: 'Смотреть возможности',
       platforms: 'macOS (Apple Silicon & Intel) · Windows · Нативное приложение',
@@ -102,14 +102,14 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         'Никаких тяжёлых браузерных оболочек в фоне.',
         'Нативный код и прямой рендеринг на видеокарте.',
         'Зашифрованные чаты, аппаратные Passkey и мгновенная синхронизация.',
-        'Фирменная типографика Merriweather, 11 сезонных тем и моментальный отклик.',
+        'Выверенная типографика, живой отклик и полный контроль над данными.',
       ],
     },
     macosShowcase: {
       eyebrow: 'ИНТЕРАКТИВНЫЙ ПРЕВЬЮ',
       title: 'Живой интерфейс Corevia Desktop',
       subtitle:
-        'Кликайте по разделам в окне ниже, переключайте тёмную/светлую тему и сезонные шейдеры — всё работает в реальном времени.',
+        'Кликайте по разделам в окне ниже — дашборд, сделки, чаты, уведомления и настройки работают в реальном времени.',
       tabs: {
         dashboard: 'Дашборд',
         deals: 'Сделки',
@@ -197,7 +197,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
             'Corevia Desktop (macOS & Windows)',
             'Сделки, КП, Клиенты 360° и Задачи',
             'Зашифрованные чаты и Live-синхронизация',
-            '11 сезонных тем и 3 языка',
+            'Мгновенная локализация RU / EN / BE',
           ],
           cta: 'Выбрать Team',
         },
@@ -245,11 +245,11 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       cta: 'Request Access',
     },
     hero: {
-      badge: 'Native GPU Engine · E2EE Security · 11 Seasonal Themes',
+      badge: 'Native GPU Engine · E2EE Security · AI Assistant',
       titleLine1: 'Native CRM without a browser,',
       titleLine2: 'crafted at GPU speed.',
       subtitle:
-        'Corevia Desktop and Corevia Server unite deals, encrypted team chats, a holographic AI assistant, and 11 seasonal themes in one native app for macOS and Windows.',
+        'Corevia Desktop and Corevia Server unite deals, commercial quotes, encrypted team chats, and an AI assistant in one fast native application.',
       primaryCta: 'Explore Interface',
       secondaryCta: 'View Capabilities',
       platforms: 'macOS (Apple Silicon & Intel) · Windows · Native App',
@@ -260,14 +260,14 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         'Zero heavy browser wrappers running in the background.',
         'Native performance with direct GPU-accelerated rendering.',
         'Encrypted team chats, hardware Passkeys, and instant live sync.',
-        'Merriweather typography, 11 seasonal themes, and zero latency.',
+        'Refined typography, instant responsiveness, and full data ownership.',
       ],
     },
     macosShowcase: {
       eyebrow: 'INTERACTIVE PREVIEW',
       title: 'Live Corevia Desktop workspace',
       subtitle:
-        'Click through tabs inside the window below, switch Dark/Light mode and seasonal shaders — everything responds live.',
+        'Click through tabs inside the window below — dashboard, deals, chats, notifications, and settings respond live.',
       tabs: {
         dashboard: 'Dashboard',
         deals: 'Deals',
@@ -355,7 +355,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
             'Corevia Desktop (macOS & Windows)',
             'Deals, Quotes, Client 360° & Tasks',
             'Encrypted Chats & Real-Time Sync',
-            '11 Seasonal Themes & 3 Languages',
+            'Instant EN / RU / BE Localization',
           ],
           cta: 'Choose Team',
         },
@@ -403,11 +403,11 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       cta: 'Запытаць доступ',
     },
     hero: {
-      badge: 'Натыўны GPU-рухавік · Шыфраванне E2EE · 11 сезонных тэм',
+      badge: 'Натыўны GPU-рухавік · Шыфраванне E2EE · ІІ-асістэнт',
       titleLine1: 'Натыўная CRM без браўзера,',
       titleLine2: 'створаная на хуткасці GPU.',
       subtitle:
-        'Corevia Desktop і Corevia Server аб’ядноўваюць здзелкі, зашыфраваныя камандныя чаты, галаграфічнага ІІ-асістэнта і 11 сезонных тэм у адным натыўным дадатку для macOS і Windows.',
+        'Corevia Desktop і Corevia Server аб’ядноўваюць здзелкі, камерцыйныя прапановы, зашыфраваныя камандныя чаты і ІІ-асістэнта ў адным хуткім дадатку.',
       primaryCta: 'Паглядзець інтэрфейс',
       secondaryCta: 'Глядзець магчымасці',
       platforms: 'macOS (Apple Silicon & Intel) · Windows · Натыўны дадатак',
@@ -418,14 +418,14 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         'Ніякіх цяжкіх браўзерных абалонак у фоне.',
         'Натыўны код і прамы рэндэрынг на відэакарце.',
         'Зашыфраваныя чаты, апаратныя Passkey і імгненная сінхранізацыя.',
-        'Шрыфт Merriweather, 11 сезонных тэм і імгненны водгук.',
+        'Вывераная тыпаграфіка, імгненны водгук і поўны кантроль над данымі.',
       ],
     },
     macosShowcase: {
       eyebrow: 'ІНТЭРАКТЫЎНЫ ПРЭВ’Ю',
       title: 'Жывы інтэрфейс Corevia Desktop',
       subtitle:
-        'Клікайце па раздзелах у акне ніжэй, пераключайце цёмную/светлую тэму і сезонныя шэйдары — усё працуе ў рэальным часе.',
+        'Клікайце па раздзелах у акне ніжэй — дашборд, здзелкі, чаты, апавяшчэнні і налады працуюць у рэальным часе.',
       tabs: {
         dashboard: 'Дашборд',
         deals: 'Здзелкі',
@@ -513,7 +513,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
             'Corevia Desktop (macOS & Windows)',
             'Здзелкі, КП, Кліенты 360° і Задачы',
             'Зашыфраваныя чаты і Live-сінхранізацыя',
-            '11 сезонных тэм і 3 мовы',
+            'Імгненная лакалізацыя RU / EN / BE',
           ],
           cta: 'Выбраць Team',
         },

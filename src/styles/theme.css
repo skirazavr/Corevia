@@ -1,6 +1,6 @@
 :root {
-  --font-corevia: 'Merriweather', Georgia, serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-corevia: 'Merriweather', -apple-system, BlinkMacSystemFont, Georgia, serif;
+  --font-mono: 'SF Mono', 'Menlo', 'Monaco', 'SFMono-Regular', ui-monospace, monospace;
 
   /* Dark theme (Warm Charcoal & Terracotta) */
   --bg-base: #11100f;
