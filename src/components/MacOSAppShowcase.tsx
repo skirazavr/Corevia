@@ -61,7 +61,7 @@ export function MacOSAppShowcase({
         : ['Auto', 'Manual', 'Off'];
 
   return (
-    <section id="macos-preview" style={{ padding: '40px 0 110px', position: 'relative' }}>
+    <section id="preview" style={{ padding: '40px 0 110px', position: 'relative' }}>
       <div className="container">
         {/* Header */}
         <div style={{ textAlign: 'center', maxWidth: 740, margin: '0 auto 44px' }}>

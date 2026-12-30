@@ -70,7 +70,7 @@ export function Navbar({ t, lang, onLangChange, theme, onThemeToggle }: NavbarPr
           className="nav-links-desktop"
         >
           {[
-            { href: '#macos-preview', label: t.nav.preview },
+            { href: '#preview', label: t.nav.preview },
             { href: '#capabilities', label: t.nav.architecture },
             { href: '#security', label: t.nav.security },
             { href: '#pricing', label: t.nav.pricing },

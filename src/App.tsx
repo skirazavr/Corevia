@@ -176,7 +176,7 @@ export function App() {
                 marginBottom: 26,
               }}
             >
-              <a href="#macos-preview" className="btn-primary">
+              <a href="#preview" className="btn-primary">
                 {t.hero.primaryCta} <ArrowRight size={16} />
               </a>
               <a href="#capabilities" className="btn-secondary">
