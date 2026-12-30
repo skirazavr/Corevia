@@ -2,17 +2,16 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   LayoutDashboard,
+  Sparkles,
+  MessageSquare,
+  CheckSquare,
   Briefcase,
   Users,
-  MessageSquare,
   Bell,
-  Search,
   Check,
   X,
   Paperclip,
   Send,
-  Sparkles,
-  Lock,
   Moon,
   CheckCheck,
   FileSpreadsheet,
@@ -20,6 +19,7 @@ import {
   ArrowRight,
   Package,
   Building2,
+  HelpCircle,
 } from 'lucide-react';
 import { Lang, Translations } from '../i18n/translations';
 
@@ -36,13 +36,69 @@ export function MacOSAppShowcase({ t, lang }: MacOSAppShowcaseProps) {
   const [notifFilter, setNotifFilter] = useState<number>(0);
   const [hoveredNotif, setHoveredNotif] = useState<number | null>(null);
 
-  const tabs: Array<{ id: TabId; label: string; icon: typeof LayoutDashboard; badge?: string }> = [
+  const mainGroup: Array<{ id: TabId; label: string; icon: typeof LayoutDashboard; badge?: string }> = [
     { id: 'dashboard', label: t.macosShowcase.tabs.dashboard, icon: LayoutDashboard },
+    { id: 'chats', label: t.macosShowcase.tabs.chats, icon: MessageSquare, badge: '3' },
+  ];
+
+  const crmGroup: Array<{ id: TabId; label: string; icon: typeof LayoutDashboard; badge?: string }> = [
     { id: 'deals', label: t.macosShowcase.tabs.deals, icon: Briefcase, badge: '9+' },
     { id: 'clients', label: t.macosShowcase.tabs.clients, icon: Users },
-    { id: 'chats', label: t.macosShowcase.tabs.chats, icon: MessageSquare, badge: '3' },
-    { id: 'notifications', label: t.macosShowcase.tabs.notifications, icon: Bell, badge: '99+' },
   ];
+
+  const groupLabels =
+    lang === 'ru'
+      ? { main: 'ОСНОВНОЕ', crm: 'ПРОДАЖИ И CRM', aux: 'СЕРВИС' }
+      : lang === 'be'
+        ? { main: 'АСНОЎНАЕ', crm: 'ПРОДАЖЫ І CRM', aux: 'СЭРВІС' }
+        : { main: 'MAIN', crm: 'SALES & CRM', aux: 'WORKSPACE' };
+
+  const renderNavItem = (tab: { id: TabId; label: string; icon: typeof LayoutDashboard; badge?: string }) => {
+    const Icon = tab.icon;
+    const active = activeTab === tab.id;
+    return (
+      <button
+        key={tab.id}
+        type="button"
+        onClick={() => setActiveTab(tab.id)}
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 10,
+          padding: '8px 10px',
+          borderRadius: 9,
+          border: active
+            ? '1px solid color-mix(in srgb, var(--accent) 45%, transparent)'
+            : '1px solid transparent',
+          background: active ? 'var(--accent-soft)' : 'transparent',
+          color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
+          fontSize: 12.5,
+          fontWeight: active ? 600 : 400,
+          cursor: 'pointer',
+          textAlign: 'left',
+          transition: 'background-color 180ms ease, border-color 180ms ease, color 180ms ease',
+        }}
+      >
+        <Icon size={15} style={{ color: active ? 'var(--accent)' : 'var(--text-secondary)' }} />
+        <span style={{ flex: 1 }}>{tab.label}</span>
+        {tab.badge && (
+          <span
+            style={{
+              fontSize: 10,
+              fontWeight: 700,
+              padding: '1px 6px',
+              borderRadius: 6,
+              background: active ? 'var(--accent)' : 'var(--bg-elevated)',
+              color: active ? 'var(--text-on-accent)' : 'var(--text-secondary)',
+              border: active ? 'none' : '1px solid var(--border-subtle)',
+            }}
+          >
+            {tab.badge}
+          </span>
+        )}
+      </button>
+    );
+  };
 
   return (
     <section id="preview" style={{ padding: '40px 0 110px', position: 'relative' }}>
@@ -68,92 +124,159 @@ export function MacOSAppShowcase({ t, lang }: MacOSAppShowcaseProps) {
           </p>
         </div>
 
-        {/* Native macOS Desktop Frame with Unified Sidebar Toolbar */}
+        {/* Exact Corevia Desktop Window Frame (32px title_bar.rs + shell.rs) */}
         <div
           style={{
-            borderRadius: 16,
+            borderRadius: 14,
             overflow: 'hidden',
             boxShadow: 'var(--shadow-window)',
             border: '1px solid var(--border-medium)',
             background: 'var(--bg-surface)',
           }}
         >
-          {/* App Body: Full-height Vibrancy Sidebar + Content Column */}
+          {/* Exact 32px title_bar.rs */}
+          <div
+            style={{
+              height: 36,
+              padding: '0 14px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              borderBottom: '1px solid var(--border-subtle)',
+              background: 'var(--bg-glass-strong)',
+            }}
+          >
+            {/* Left: macOS traffic lights + Corevia logo + brand */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
+                <span style={{ width: 11, height: 11, borderRadius: '50%', background: '#ff5f57' }} />
+                <span style={{ width: 11, height: 11, borderRadius: '50%', background: '#febc2e' }} />
+                <span style={{ width: 11, height: 11, borderRadius: '50%', background: '#28c840' }} />
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
+                <img src="./icons/app_dark.png" alt="Corevia" style={{ width: 16, height: 16, borderRadius: 4 }} />
+                <span style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--text-primary)' }}>Corevia</span>
+              </div>
+            </div>
+
+            {/* Right: Notification Bell (99+) + Help (?) + User Avatar */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <button
+                type="button"
+                onClick={() => setActiveTab('notifications')}
+                style={{
+                  position: 'relative',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 5,
+                  padding: '3px 8px',
+                  borderRadius: 7,
+                  border: activeTab === 'notifications'
+                    ? '1px solid color-mix(in srgb, var(--accent) 55%, transparent)'
+                    : '1px solid transparent',
+                  background: activeTab === 'notifications' ? 'var(--accent-soft)' : 'transparent',
+                  color: 'var(--text-secondary)',
+                  cursor: 'pointer',
+                  fontSize: 10.5,
+                  fontWeight: 700,
+                }}
+              >
+                <Bell size={13} color={activeTab === 'notifications' ? 'var(--accent)' : 'currentColor'} />
+                <span
+                  style={{
+                    padding: '0 5px',
+                    borderRadius: 5,
+                    background: 'var(--accent)',
+                    color: 'var(--text-on-accent)',
+                    fontSize: 9.5,
+                  }}
+                >
+                  99+
+                </span>
+              </button>
+
+              <HelpCircle size={14} color="var(--text-muted)" />
+
+              <span
+                style={{
+                  width: 22,
+                  height: 22,
+                  borderRadius: 6,
+                  background: 'var(--accent-soft)',
+                  border: '1px solid color-mix(in srgb, var(--accent) 45%, transparent)',
+                  color: 'var(--accent)',
+                  display: 'grid',
+                  placeItems: 'center',
+                  fontSize: 10.5,
+                  fontWeight: 700,
+                }}
+              >
+                D
+              </span>
+            </div>
+          </div>
+
+          {/* Shell Body: Grouped Sidebar (shell.rs) + Active Page */}
           <div className="macos-body-grid">
-            {/* Native macOS Vibrancy Sidebar (Traffic lights live inside top-left of sidebar) */}
             <aside
               className="macos-vibrancy-sidebar"
               style={{
-                padding: '16px 12px 14px',
+                padding: '14px 10px',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
                 gap: 16,
               }}
             >
-              <div>
-                {/* Traffic Lights inside Sidebar Header (authentic macOS Sequoia/Sonoma) */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '2px 6px 18px' }}>
-                  <span style={{ width: 12, height: 12, borderRadius: '50%', background: '#ff5f57', boxShadow: 'inset 0 0 0 0.5px rgba(0,0,0,0.2)' }} />
-                  <span style={{ width: 12, height: 12, borderRadius: '50%', background: '#febc2e', boxShadow: 'inset 0 0 0 0.5px rgba(0,0,0,0.2)' }} />
-                  <span style={{ width: 12, height: 12, borderRadius: '50%', background: '#28c840', boxShadow: 'inset 0 0 0 0.5px rgba(0,0,0,0.2)' }} />
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+                {/* GROUP_MAIN */}
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+                  <div style={{ fontSize: 10, fontWeight: 700, color: 'var(--text-muted)', padding: '0 10px 4px', letterSpacing: '0.06em' }}>
+                    {groupLabels.main}
+                  </div>
+                  {mainGroup.map(renderNavItem)}
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 10,
+                      padding: '8px 10px',
+                      fontSize: 12.5,
+                      color: 'var(--text-muted)',
+                    }}
+                  >
+                    <CheckSquare size={15} />
+                    <span>{lang === 'ru' ? 'Задачи' : 'Tasks'}</span>
+                  </div>
                 </div>
 
+                {/* GROUP_CRM */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-                {tabs.map((tab) => {
-                  const Icon = tab.icon;
-                  const active = activeTab === tab.id;
-                  return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      onClick={() => setActiveTab(tab.id)}
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 10,
-                        padding: '9px 11px',
-                        borderRadius: 10,
-                        border: active
-                          ? '1px solid color-mix(in srgb, var(--accent) 45%, transparent)'
-                          : '1px solid transparent',
-                        background: active ? 'var(--accent-soft)' : 'transparent',
-                        color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
-                        fontSize: 13,
-                        fontWeight: active ? 600 : 400,
-                        cursor: 'pointer',
-                        textAlign: 'left',
-                        transition: 'background-color 180ms ease, border-color 180ms ease, color 180ms ease',
-                      }}
-                    >
-                      <Icon size={16} style={{ color: active ? 'var(--accent)' : 'var(--text-secondary)' }} />
-                      <span style={{ flex: 1 }}>{tab.label}</span>
-                      {tab.badge && (
-                        <span
-                          style={{
-                            fontSize: 10,
-                            fontWeight: 700,
-                            padding: '2px 6px',
-                            borderRadius: 7,
-                            background: active ? 'var(--accent)' : 'var(--bg-elevated)',
-                            color: active ? 'var(--text-on-accent)' : 'var(--text-secondary)',
-                            border: active ? 'none' : '1px solid var(--border-subtle)',
-                          }}
-                        >
-                          {tab.badge}
-                        </span>
-                      )}
-                    </button>
-                  );
-                })}
+                  <div style={{ fontSize: 10, fontWeight: 700, color: 'var(--text-muted)', padding: '0 10px 4px', letterSpacing: '0.06em' }}>
+                    {groupLabels.crm}
+                  </div>
+                  {crmGroup.map(renderNavItem)}
+                </div>
+
+                {/* Notifications */}
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+                  <div style={{ fontSize: 10, fontWeight: 700, color: 'var(--text-muted)', padding: '0 10px 4px', letterSpacing: '0.06em' }}>
+                    {groupLabels.aux}
+                  </div>
+                  {renderNavItem({
+                    id: 'notifications',
+                    label: t.macosShowcase.tabs.notifications,
+                    icon: Bell,
+                    badge: '99+',
+                  })}
                 </div>
               </div>
 
-              {/* Bottom TeamSignalGlyph */}
+              {/* Bottom TeamSignalGlyph (exact match to shell.rs) */}
               <div
                 style={{
                   padding: '9px 11px',
-                  borderRadius: 11,
+                  borderRadius: 10,
                   background: 'var(--bg-elevated)',
                   border: '1px solid var(--border-subtle)',
                   display: 'flex',
@@ -190,71 +313,14 @@ export function MacOSAppShowcase({ t, lang }: MacOSAppShowcaseProps) {
               </div>
             </aside>
 
-            {/* Main Content Column with Unified macOS Toolbar */}
-            <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
-              {/* Unified Toolbar */}
-              <div
-                style={{
-                  height: 48,
-                  padding: '0 22px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: 14,
-                  borderBottom: '1px solid var(--border-subtle)',
-                }}
-              >
-                <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)' }}>
-                  {tabs.find((tb) => tb.id === activeTab)?.label}
-                </div>
-
-                <div
-                  style={{
-                    flex: '0 1 280px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 8,
-                    padding: '5px 10px',
-                    borderRadius: 8,
-                    background: 'var(--bg-elevated)',
-                    border: '1px solid var(--border-subtle)',
-                    color: 'var(--text-muted)',
-                    fontSize: 11.5,
-                  }}
-                >
-                  <Search size={12} />
-                  <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                    {t.macosShowcase.searchPlaceholder}
-                  </span>
-                  <kbd
-                    style={{
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: 10,
-                      padding: '1px 5px',
-                      borderRadius: 5,
-                      background: 'var(--bg-surface)',
-                      border: '1px solid var(--border-subtle)',
-                      color: 'var(--text-secondary)',
-                    }}
-                  >
-                    ⌘K
-                  </kbd>
-                </div>
-
-                <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, color: 'var(--text-muted)' }}>
-                  <Lock size={12} color="var(--success)" />
-                  <span style={{ fontFamily: 'var(--font-mono)' }}>E2EE</span>
-                </div>
-              </div>
-
-              {/* Viewport with smooth cross-fade */}
-              <motion.div
-                key={activeTab}
-                initial={{ opacity: 0, y: 4 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                style={{ padding: '20px 22px', minHeight: 460 }}
-              >
+            {/* Active Page Viewport */}
+            <motion.div
+              key={activeTab}
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              style={{ padding: '20px 22px', minHeight: 490 }}
+            >
               {activeTab === 'dashboard' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 10 }}>
@@ -291,7 +357,7 @@ export function MacOSAppShowcase({ t, lang }: MacOSAppShowcaseProps) {
                     <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 14 }}>
                       {lang === 'ru' ? 'Динамика закрытых сделок' : 'Closed Deals Momentum'}
                     </div>
-                    <div style={{ display: 'flex', alignItems: 'flex-end', gap: 10, height: 180 }}>
+                    <div style={{ display: 'flex', alignItems: 'flex-end', gap: 10, height: 190 }}>
                       {[42, 58, 49, 71, 66, 84, 79, 94, 88, 100].map((h, i) => (
                         <div
                           key={i}
@@ -410,7 +476,6 @@ export function MacOSAppShowcase({ t, lang }: MacOSAppShowcaseProps) {
 
               {activeTab === 'chats' && (
                 <div className="chat-grid-3col">
-                  {/* Left: Search + Filters + Thread List */}
                   <div
                     style={{
                       borderRadius: 12,
@@ -486,7 +551,6 @@ export function MacOSAppShowcase({ t, lang }: MacOSAppShowcaseProps) {
                     </div>
                   </div>
 
-                  {/* Center: Conversation */}
                   <div
                     style={{
                       borderRadius: 12,
@@ -571,7 +635,6 @@ export function MacOSAppShowcase({ t, lang }: MacOSAppShowcaseProps) {
                     </div>
                   </div>
 
-                  {/* Right: Details Panel */}
                   <div
                     className="chat-details-col"
                     style={{
@@ -756,8 +819,7 @@ export function MacOSAppShowcase({ t, lang }: MacOSAppShowcaseProps) {
                   </div>
                 </div>
               )}
-              </motion.div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </div>
