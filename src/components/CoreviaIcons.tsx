@@ -3,95 +3,106 @@ interface IconProps {
   color?: string;
 }
 
-export function DashboardIcon({ size = 16, color = 'currentColor' }: IconProps) {
+/** Exact port of NavIconGlyph::Dashboard from Corevia-Desktop (24x24, 38% soft + 100% solid) */
+export function DashboardIcon({ size = 18, color = 'currentColor' }: IconProps) {
   return (
-    <svg width={size} height={size} viewBox="0 0 20 20" fill="none">
-      <rect x="2.5" y="2.5" width="6.2" height="6.2" rx="1.8" fill={color} fillOpacity="0.18" stroke={color} strokeWidth="1.45" />
-      <rect x="11.3" y="2.5" width="6.2" height="6.2" rx="1.8" fill={color} fillOpacity="0.18" stroke={color} strokeWidth="1.45" />
-      <rect x="2.5" y="11.3" width="6.2" height="6.2" rx="1.8" fill={color} fillOpacity="0.18" stroke={color} strokeWidth="1.45" />
-      <rect x="11.3" y="11.3" width="6.2" height="6.2" rx="1.8" fill={color} fillOpacity="0.18" stroke={color} strokeWidth="1.45" />
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+      <rect x="2.8" y="2.8" width="8.2" height="9.8" rx="2.8" fill={color} />
+      <rect x="13.0" y="2.8" width="8.2" height="6.4" rx="2.6" fill={color} fillOpacity="0.38" />
+      <rect x="2.8" y="14.8" width="8.2" height="6.4" rx="2.6" fill={color} fillOpacity="0.38" />
+      <rect x="13.0" y="11.4" width="8.2" height="9.8" rx="2.8" fill={color} />
     </svg>
   );
 }
 
-export function DealsIcon({ size = 16, color = 'currentColor' }: IconProps) {
+/** Exact port of NavIconGlyph::Deals from Corevia-Desktop */
+export function DealsIcon({ size = 18, color = 'currentColor' }: IconProps) {
   return (
-    <svg width={size} height={size} viewBox="0 0 20 20" fill="none">
-      <path d="M7 5.5V4.3C7 3.58 7.58 3 8.3 3H11.7C12.42 3 13 3.58 13 4.3V5.5" stroke={color} strokeWidth="1.45" strokeLinecap="round" />
-      <rect x="2.5" y="5.5" width="15" height="11.5" rx="2.6" fill={color} fillOpacity="0.2" stroke={color} strokeWidth="1.45" />
-      <rect x="8.2" y="10.2" width="3.6" height="2" rx="1" fill={color} />
-    </svg>
-  );
-}
-
-export function ClientsIcon({ size = 16, color = 'currentColor' }: IconProps) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 20 20" fill="none">
-      <circle cx="8" cy="6.8" r="3" fill={color} fillOpacity="0.2" stroke={color} strokeWidth="1.45" />
-      <path d="M3 16.2C3.6 13.4 5.5 12 8 12C10.5 12 12.4 13.4 13 16.2" fill={color} fillOpacity="0.16" stroke={color} strokeWidth="1.45" strokeLinecap="round" />
-      <circle cx="14.2" cy="7.5" r="2" stroke={color} strokeWidth="1.35" />
-      <path d="M14.6 12.4C16 12.8 17 13.9 17.4 15.8" stroke={color} strokeWidth="1.35" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-export function ChatsIcon({ size = 16, color = 'currentColor' }: IconProps) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 20 20" fill="none">
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+      <rect x="2.8" y="7.0" width="18.4" height="13.8" rx="3.8" fill={color} fillOpacity="0.38" />
       <path
-        d="M3.2 6.2C3.2 4.43 4.63 3 6.4 3H13.6C15.37 3 16.8 4.43 16.8 6.2V11.2C16.8 12.97 15.37 14.4 13.6 14.4H8.4L4.7 17V14.1C3.78 13.48 3.2 12.42 3.2 11.2V6.2Z"
-        fill={color}
-        fillOpacity="0.18"
+        d="M8.4 7.0V5.2Q8.4 3.6 10.0 3.6H14.0Q15.6 3.6 15.6 5.2V7.0"
         stroke={color}
-        strokeWidth="1.45"
+        strokeWidth="2.1"
+        strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="7.6" cy="8.7" r="1" fill={color} />
-      <circle cx="10.2" cy="8.7" r="1" fill={color} />
-      <circle cx="12.8" cy="8.7" r="1" fill={color} />
+      <rect x="9.4" y="11.4" width="5.2" height="3.2" rx="1.4" fill={color} />
     </svg>
   );
 }
 
-export function TasksIcon({ size = 16, color = 'currentColor' }: IconProps) {
+/** Exact port of NavIconGlyph::Clients from Corevia-Desktop */
+export function ClientsIcon({ size = 18, color = 'currentColor' }: IconProps) {
   return (
-    <svg width={size} height={size} viewBox="0 0 20 20" fill="none">
-      <rect x="3" y="3" width="14" height="14" rx="3.2" fill={color} fillOpacity="0.15" stroke={color} strokeWidth="1.45" />
-      <path d="M6.8 10.2L9.1 12.5L13.5 7.8" stroke={color} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+      <circle cx="16.6" cy="8.4" r="2.9" fill={color} fillOpacity="0.38" />
+      <rect x="12.4" y="13.0" width="8.6" height="6.8" rx="3.4" fill={color} fillOpacity="0.38" />
+      <circle cx="9.2" cy="7.6" r="3.6" fill={color} />
+      <rect x="3.0" y="13.2" width="12.4" height="7.4" rx="3.7" fill={color} />
     </svg>
   );
 }
 
-export function NotificationsIcon({ size = 16, color = 'currentColor' }: IconProps) {
+/** Exact port of NavIconGlyph::Chats from Corevia-Desktop */
+export function ChatsIcon({ size = 18, color = 'currentColor' }: IconProps) {
   return (
-    <svg width={size} height={size} viewBox="0 0 20 20" fill="none">
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <path
-        d="M10 3C7.2 3 5.2 5.1 5.2 7.8V11.2L3.8 13.5C3.5 14 3.85 14.6 4.4 14.6H15.6C16.15 14.6 16.5 14 16.2 13.5L14.8 11.2V7.8C14.8 5.1 12.8 3 10 3Z"
+        d="M12.0 2.8C18.0 2.8 21.4 6.4 21.4 11.4C21.4 16.4 18.0 19.8 12.0 19.8H8.2Q4.8 21.2 3.4 20.8Q4.2 18.8 4.4 17.0C3.2 15.4 2.6 13.5 2.6 11.4C2.6 6.4 6.0 2.8 12.0 2.8Z"
         fill={color}
-        fillOpacity="0.18"
+        fillOpacity="0.38"
+      />
+      <rect x="7.6" y="8.8" width="8.8" height="2.1" rx="1.05" fill={color} />
+      <rect x="7.6" y="12.6" width="5.8" height="2.1" rx="1.05" fill={color} />
+    </svg>
+  );
+}
+
+/** Exact port of NavIconGlyph::Tasks from Corevia-Desktop */
+export function TasksIcon({ size = 18, color = 'currentColor' }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+      <rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.0" fill={color} fillOpacity="0.38" />
+      <path
+        d="M7.6 12.4L10.8 15.6L16.8 9.0"
         stroke={color}
-        strokeWidth="1.45"
+        strokeWidth="2.1"
+        strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <path d="M8.3 15.2C8.6 16.2 9.2 16.8 10 16.8C10.8 16.8 11.4 16.2 11.7 15.2" stroke={color} strokeWidth="1.45" strokeLinecap="round" />
     </svg>
   );
 }
 
+/** Exact port of NavIconGlyph::Assistant from Corevia-Desktop */
 export function FoxAiIcon({ size = 18, color = 'currentColor' }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <path
-        d="M4.5 5.5L8.8 8.8C9.8 8.4 10.9 8.2 12 8.2C13.1 8.2 14.2 8.4 15.2 8.8L19.5 5.5L18.6 12.4C18.3 15.8 15.6 18.8 12 19.6C8.4 18.8 5.7 15.8 5.4 12.4L4.5 5.5Z"
+        d="M10.2 2.4Q10.8 10.4 18.8 11.0Q10.8 11.6 10.2 19.6Q9.6 11.6 1.6 11.0Q9.6 10.4 10.2 2.4Z"
         fill={color}
-        fillOpacity="0.22"
-        stroke={color}
-        strokeWidth="1.5"
-        strokeLinejoin="round"
+        fillOpacity="0.38"
       />
-      <circle cx="9.2" cy="12.5" r="1.1" fill={color} />
-      <circle cx="14.8" cy="12.5" r="1.1" fill={color} />
-      <path d="M10.8 15.6L12 16.6L13.2 15.6" stroke={color} strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d="M18.6 13.6Q18.9 17.4 22.2 17.7Q18.9 18.0 18.6 21.8Q18.3 18.0 15.0 17.7Q18.3 17.4 18.6 13.6Z"
+        fill={color}
+      />
+      <circle cx="10.2" cy="11.0" r="2.1" fill={color} />
+    </svg>
+  );
+}
+
+/** Bell icon matching Corevia-Desktop layered solid style */
+export function NotificationsIcon({ size = 18, color = 'currentColor' }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+      <path
+        d="M12 3.2C8.4 3.2 6 5.9 6 9.4V13.6L4.2 16.4C3.8 17 4.2 17.8 4.9 17.8H19.1C19.8 17.8 20.2 17 19.8 16.4L18 13.6V9.4C18 5.9 15.6 3.2 12 3.2Z"
+        fill={color}
+        fillOpacity="0.38"
+      />
+      <rect x="9.5" y="18.8" width="5.0" height="2.4" rx="1.2" fill={color} />
     </svg>
   );
 }
