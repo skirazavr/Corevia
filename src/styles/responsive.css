@@ -1,12 +1,22 @@
 .macos-body-grid {
   display: grid;
-  grid-template-columns: 215px 1fr;
+  grid-template-columns: 210px 1fr;
 }
 
-.season-grid {
+.chat-grid-3col {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: 190px minmax(0, 1fr) 165px;
+  gap: 12px;
+  height: 440px;
+}
+
+@media (max-width: 1024px) {
+  .chat-grid-3col {
+    grid-template-columns: 170px minmax(0, 1fr);
+  }
+  .chat-details-col {
+    display: none !important;
+  }
 }
 
 @media (max-width: 960px) {
@@ -19,7 +29,8 @@
     grid-template-columns: 1fr;
   }
 
-  .season-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .chat-grid-3col {
+    grid-template-columns: 1fr;
+    height: auto;
   }
 }

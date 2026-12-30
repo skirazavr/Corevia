@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Check, Shield, Sparkles, Cpu } from 'lucide-react';
 import { Lang, TRANSLATIONS } from './i18n/translations';
-import { SEASONS, SeasonId } from './data/seasons';
+import { SEASONS } from './data/seasons';
 import { AmbientCanvas } from './components/AmbientCanvas';
 import { Navbar } from './components/Navbar';
 import { ProceduralScrollText } from './components/ProceduralScrollText';
@@ -26,8 +26,7 @@ export function App() {
     return attr === 'light' ? 'light' : 'dark';
   });
 
-  const [seasonId, setSeasonId] = useState<SeasonId>('new_year');
-  const season = SEASONS.find((s) => s.id === seasonId) ?? SEASONS[0];
+  const season = SEASONS[0];
   const t = TRANSLATIONS[lang];
 
   useEffect(() => {
@@ -201,15 +200,8 @@ export function App() {
           lines={t.scrollManifesto.lines}
         />
 
-        {/* Interactive macOS Desktop Reference */}
-        <MacOSAppShowcase
-          t={t}
-          lang={lang}
-          theme={theme}
-          onThemeSet={(next) => applyThemeWithTransition(next)}
-          seasonId={seasonId}
-          onSeasonChange={setSeasonId}
-        />
+        {/* Interactive Desktop Reference */}
+        <MacOSAppShowcase t={t} lang={lang} />
 
         {/* Animated CLI Reference */}
         <CliTerminalShowcase lang={lang} />

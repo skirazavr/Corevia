@@ -28,9 +28,9 @@ export interface Translations {
     tabs: {
       dashboard: string;
       deals: string;
+      clients: string;
       chats: string;
       notifications: string;
-      appearance: string;
     };
     windowTitle: string;
     searchPlaceholder: string;
@@ -113,9 +113,9 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       tabs: {
         dashboard: 'Дашборд',
         deals: 'Сделки',
+        clients: 'Клиенты',
         chats: 'Чаты',
         notifications: 'Уведомления',
-        appearance: 'Оформление',
       },
       windowTitle: 'Corevia Desktop',
       searchPlaceholder: 'Поиск по CRM или ⌘K...',
@@ -271,9 +271,9 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       tabs: {
         dashboard: 'Dashboard',
         deals: 'Deals',
+        clients: 'Clients',
         chats: 'Chats',
         notifications: 'Notifications',
-        appearance: 'Appearance',
       },
       windowTitle: 'Corevia Desktop',
       searchPlaceholder: 'Search CRM or press ⌘K...',
@@ -429,9 +429,9 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       tabs: {
         dashboard: 'Дашборд',
         deals: 'Здзелкі',
+        clients: 'Кліенты',
         chats: 'Чаты',
         notifications: 'Апавяшчэнні',
-        appearance: 'Афармленне',
       },
       windowTitle: 'Corevia Desktop',
       searchPlaceholder: 'Пошук па CRM або ⌘K...',
